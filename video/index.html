@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsanaReel — TheyoginiM</title>
+<meta name="description" content="Turn yoga class footage into branded videos with pose labels. Runs entirely in your browser — videos never leave your device.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../" title="Back to TheyoginiM">The<span>yogini</span>M</a>
+  <span class="appname" data-appname>AsanaReel</span>
+  <span class="tagline" data-tagline></span>
+  <span class="spacer"></span>
+  <a class="btn ghost small" id="ytLink" href="https://www.youtube.com/@theyoginim8033" target="_blank" rel="noopener">YouTube</a>
+  <button class="btn ghost small" id="openBtn" type="button">Open video</button>
+  <input type="file" id="fileInput" accept="video/*" hidden>
+</header>
+
+<div class="notice" id="deviceNote" hidden>
+  Viewing works everywhere, but analysing and rendering need a laptop or desktop with <b>Chrome</b> or <b>Edge</b>.
+</div>
+
+<main class="studio">
+  <section class="stage">
+    <div class="drop" id="drop">
+      <div class="drop-inner">
+        <h1>Make a yoga video</h1>
+        <p>Open a class recording. The app finds the poses, you confirm them, and it renders a branded reel or full class with pose labels.</p>
+        <button class="btn primary" id="dropBtn" type="button">Open a video</button>
+        <p class="fine">Or drop a file here. Your video stays on this device; nothing is uploaded.</p>
+        <ul class="tips">
+          <li>Film her whole body, ideally from the side of the mat</li>
+          <li>One person in frame works best</li>
+          <li>iPhone videos are fine (HEVC needs Chrome/Edge with HEVC support)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="viewer" id="viewer" hidden>
+      <div class="canvas-wrap" id="canvasWrap"><canvas id="preview"></canvas></div>
+      <div class="transport">
+        <button class="icon" id="playBtn" type="button" aria-label="Play">▶</button>
+        <span class="time" id="timeLbl">0:00 / 0:00</span>
+        <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Seek">
+        <div class="seg-toggle" role="group" aria-label="Preview format">
+          <button type="button" data-format="reel">9:16</button>
+          <button type="button" data-format="full">16:9</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="skelChk"> Skeleton</label>
+      </div>
+      <div class="timeline" id="timeline" title="Click to jump">
+        <div class="playhead" id="playhead"></div>
+      </div>
+      <div class="now" id="nowLbl"></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="poses">Poses</button>
+      <button type="button" class="tab" data-tab="export">Reel &amp; export</button>
+      <button type="button" class="tab" data-tab="library">Library</button>
+    </div>
+
+    <!-- POSES -->
+    <div class="tabpane" id="tab-poses">
+      <div class="empty" id="posesEmpty">Open a video to start.</div>
+      <div id="posesBody" hidden>
+        <div class="card">
+          <div class="row">
+            <label>Detail
+              <select id="fpsSel">
+                <option value="1">1 frame/s (fast, long classes)</option>
+                <option value="2" selected>2 frames/s (recommended)</option>
+                <option value="4">4 frames/s (short clips)</option>
+              </select>
+            </label>
+            <button class="btn primary" id="analyseBtn" type="button">Find poses</button>
+          </div>
+          <div class="progress" id="anaProg" hidden><div class="bar"></div><span class="lbl"></span><button class="link" id="anaCancel" type="button">Cancel</button></div>
+          <p class="fine" id="anaInfo"></p>
+        </div>
+
+        <div class="row tools">
+          <button class="btn small" id="addSegBtn" type="button" title="Add a pose at the playhead (A)">+ Pose at playhead</button>
+          <button class="btn small" id="confirmHighBtn" type="button">Confirm all ≥ 70%</button>
+        </div>
+        <div class="legend"><span class="dot confirmed"></span>confirmed <span class="dot suggested"></span>suggested <span class="dot unknown"></span>unknown <span class="dot rejected"></span>not a pose</div>
+        <ol class="seglist" id="segList"></ol>
+        <p class="fine">Keys: <kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> 2 s · <kbd>C</kbd> confirm current · <kbd>A</kbd> add pose</p>
+      </div>
+    </div>
+
+    <!-- EXPORT -->
+    <div class="tabpane" id="tab-export" hidden>
+      <div class="empty" id="exportEmpty">Open a video and confirm some poses first.</div>
+      <div id="exportBody" hidden>
+        <div class="card">
+          <h3>Format</h3>
+          <div class="seg-toggle wide" role="group">
+            <button type="button" data-format="reel">Reel · 9:16</button>
+            <button type="button" data-format="full">Full class · 16:9</button>
+          </div>
+
+          <div id="reelOpts">
+            <div class="row">
+              <label>Length
+                <select id="reelLen"><option value="30">30 s</option><option value="60">60 s</option><option value="90">90 s</option></select>
+              </label>
+              <button class="btn" id="draftBtn" type="button">Auto-draft reel</button>
+            </div>
+            <ol class="cliplist" id="clipList"></ol>
+            <p class="fine" id="clipInfo"></p>
+          </div>
+
+          <div id="fullOpts" hidden>
+            <div class="row">
+              <label>Start <input type="text" id="trimStart" value="0:00" size="6"></label>
+              <button class="link" type="button" id="trimStartNow">use playhead</button>
+              <label>End <input type="text" id="trimEnd" value="" size="6"></label>
+              <button class="link" type="button" id="trimEndNow">use playhead</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Text</h3>
+          <label class="full">Title <input type="text" id="titleIn" placeholder="e.g. Morning Flow"></label>
+          <label class="full">Subtitle <input type="text" id="subIn" placeholder="e.g. Vinyasa · 20 min"></label>
+          <div class="row">
+            <label>Instagram <input type="text" id="handleIn" size="14"></label>
+            <label>YouTube <input type="text" id="ytIn" size="14"></label>
+          </div>
+          <div class="row">
+            <label class="full">Website <input type="text" id="siteIn"></label>
+          </div>
+          <div class="checks">
+            <label class="chk"><input type="checkbox" data-show="labels"> Pose labels</label>
+            <label class="chk"><input type="checkbox" data-show="title"> Title</label>
+            <label class="chk"><input type="checkbox" data-show="endCard"> End card</label>
+            <label class="chk"><input type="checkbox" data-show="corner"> Corner logo</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Sound</h3>
+          <label class="full">Music
+            <select id="musicSel"><option value="none">No music</option><option value="own">My own file…</option></select>
+          </label>
+          <input type="file" id="musicFile" accept="audio/*" hidden>
+          <p class="fine" id="musicInfo"></p>
+          <label class="full">Music volume <input type="range" id="musicVol" min="0" max="1" step="0.05"></label>
+          <label class="full">Original sound (her voice) <input type="range" id="origVol" min="0" max="1" step="0.05"></label>
+        </div>
+
+        <div class="card render">
+          <button class="btn primary big" id="renderBtn" type="button">Render video</button>
+          <div class="progress" id="renProg" hidden><div class="bar"></div><span class="lbl"></span><button class="link" id="renCancel" type="button">Cancel</button></div>
+          <p class="fine" id="renInfo">Rendering plays the video in real time, so keep this tab open and in front.</p>
+          <div id="result" hidden>
+            <video id="resultVideo" controls playsinline></video>
+            <a class="btn primary" id="downloadLink" download>Download</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIBRARY -->
+    <div class="tabpane" id="tab-library" hidden>
+      <div class="row">
+        <input type="search" id="libSearch" placeholder="Search poses…" class="grow">
+        <button class="btn small" id="libAdd" type="button">+ New pose</button>
+      </div>
+      <p class="fine" id="libInfo"></p>
+      <ul class="liblist" id="libList"></ul>
+      <div class="card">
+        <h3>Publish to the website</h3>
+        <p class="fine">Your library saves automatically in this browser. To share new poses and learned shapes with everyone (and the Yoga Poses page), export it and replace <code>poses.json</code> in the root of the theyoginim repo. New poses stay hidden on the Yoga Poses page (<code>"draft": true</code>) until their steps are written.</p>
+        <div class="row">
+          <button class="btn" id="libExport" type="button">Export poses.json</button>
+          <button class="btn" id="libImport" type="button">Import…</button>
+          <input type="file" id="libImportFile" accept=".json,application/json" hidden>
+          <button class="link danger" id="libReset" type="button">Reset to website version</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<dialog id="picker">
+  <form method="dialog" class="dlg">
+    <h3 id="pickerTitle">Which pose is this?</h3>
+    <input type="search" id="pickSearch" placeholder="Search Sanskrit or English…" autocomplete="off">
+    <div class="picksugg" id="pickSugg"></div>
+    <ul class="picklist" id="pickList"></ul>
+    <details id="newPoseBox">
+      <summary>Not in the list? Add a new pose</summary>
+      <div class="row">
+        <input type="text" id="newSanskrit" placeholder="Sanskrit name">
+        <input type="text" id="newEnglish" placeholder="English name">
+        <button class="btn small primary" id="newPoseAdd" type="button">Add &amp; use</button>
+      </div>
+    </details>
+    <div class="row end"><button class="btn" value="cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="poseEdit">
+  <form method="dialog" class="dlg">
+    <h3>Edit pose</h3>
+    <label class="full">Sanskrit <input type="text" id="peSanskrit"></label>
+    <label class="full">English <input type="text" id="peEnglish"></label>
+    <label class="full">Category <input type="text" id="peCategory"></label>
+    <div class="row end"><button class="btn" value="cancel">Cancel</button><button class="btn primary" value="ok" id="peSave">Save</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<video id="srcVideo" playsinline preload="auto" hidden></video>
+<video id="anaVideo" playsinline muted preload="auto" hidden></video>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

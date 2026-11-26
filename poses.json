@@ -18,6 +18,7 @@
     {
       "id": "tadasana", "sanskrit": "Tadasana", "tr": "Dağ Duruşu", "en": "Mountain Pose",
       "category": "standing", "level": "beginner",
+      "ref": {"e": 178, "s": 15, "h": 178, "k": 178, "t": 0, "l": 0, "a": 5}, "samples": [],
       "hold": { "tr": "5–10 nefes", "en": "5–10 breaths" },
       "steps": {
         "tr": ["Ayaklarını kalça genişliğinde aç, ağırlığı iki ayağa eşit dağıt.", "Dizleri hafifçe yumuşat, kuyruk sokumunu aşağı uzat.", "Omuzları gevşet, başın tepesinden yukarı doğru uzan."],
@@ -32,6 +33,7 @@
     {
       "id": "uttanasana", "sanskrit": "Uttanasana", "tr": "Ayakta Öne Eğilme", "en": "Standing Forward Fold",
       "category": "standing", "level": "beginner",
+      "ref": {"s": 160, "h": 35, "k": 175, "t": 165, "l": 5, "a": 10}, "samples": [],
       "hold": { "tr": "5–8 nefes", "en": "5–8 breaths" },
       "steps": {
         "tr": ["Dağ duruşundan nefes verirken kalçadan öne katlan.", "Dizleri gerektiği kadar bük, gövdeyi bacaklara bırak.", "Başı ve boynu tamamen gevşet."],
@@ -46,6 +48,7 @@
     {
       "id": "adho-mukha-svanasana", "sanskrit": "Adho Mukha Svanasana", "tr": "Aşağı Bakan Köpek", "en": "Downward-Facing Dog",
       "category": "standing", "level": "beginner",
+      "ref": {"e": 175, "s": 170, "h": 75, "k": 170, "t": 130, "l": 35, "a": 50}, "samples": [],
       "hold": { "tr": "5–10 nefes", "en": "5–10 breaths" },
       "steps": {
         "tr": ["Dört ayak pozisyonundan ayak parmaklarını yere bastır.", "Kalçayı yukarı ve geriye kaldırarak ters V şekli oluştur.", "Elleri yere it, topukları zemine doğru uzat; dizler bükülebilir."],
@@ -60,6 +63,7 @@
     {
       "id": "virabhadrasana-1", "sanskrit": "Virabhadrasana I", "tr": "Savaşçı I", "en": "Warrior I",
       "category": "standing", "level": "beginner",
+      "ref": {"e": 175, "s": 170, "h": [100, 165], "k": [100, 175], "t": 5, "l": [35, 40], "a": 170}, "samples": [],
       "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
       "steps": {
         "tr": ["Bir ayağı geniş bir adımla geriye al, arka ayağı 45° çevir.", "Ön dizi bilek hizasında bük, kalçayı öne çevir.", "Kolları başın üzerine uzat, göğsü aç."],
@@ -74,6 +78,7 @@
     {
       "id": "virabhadrasana-2", "sanskrit": "Virabhadrasana II", "tr": "Savaşçı II", "en": "Warrior II",
       "category": "standing", "level": "beginner",
+      "ref": {"e": 178, "s": 90, "h": [100, 130], "k": [100, 178], "t": 3, "l": [35, 40], "a": 90}, "samples": [],
       "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
       "steps": {
         "tr": ["Bacakları geniş aç; ön ayak öne, arka ayak hafif içe dönük.", "Ön dizi bük, diz ayak bileğinin üzerinde kalsın.", "Kolları omuz hizasında yana aç, ön elin üzerinden bak."],
@@ -88,6 +93,7 @@
     {
       "id": "trikonasana", "sanskrit": "Utthita Trikonasana", "tr": "Üçgen Duruşu", "en": "Triangle Pose",
       "category": "standing", "level": "beginner",
+      "ref": {"e": 178, "s": 90, "k": 178, "t": 80, "l": 35, "a": [5, 175]}, "samples": [],
       "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
       "steps": {
         "tr": ["Bacaklar geniş ve düz; ön ayak öne dönük.", "Gövdeyi ön bacağın üzerine uzatıp yana eğil.", "Alt eli kaval kemiğine ya da bloğa koy, üst kolu tavana uzat."],
@@ -102,6 +108,7 @@
     {
       "id": "utkatasana", "sanskrit": "Utkatasana", "tr": "Sandalye Duruşu", "en": "Chair Pose",
       "category": "standing", "level": "beginner",
+      "ref": {"e": 175, "s": 165, "h": 95, "k": 105, "t": 35, "l": 15, "a": 155}, "samples": [],
       "hold": { "tr": "5 nefes", "en": "5 breaths" },
       "steps": {
         "tr": ["Ayaklar bitişik ya da kalça genişliğinde dur.", "Dizleri bük, kalçayı sandalyeye oturur gibi geri gönder.", "Kolları yukarı uzat, ağırlık topuklarda kalsın."],
@@ -116,6 +123,7 @@
     {
       "id": "parsvakonasana", "sanskrit": "Utthita Parsvakonasana", "tr": "Genişletilmiş Yan Açı", "en": "Extended Side Angle",
       "category": "standing", "level": "intermediate",
+      "ref": {"e": 178, "k": [95, 178], "t": 60, "l": [35, 40], "a": [5, 140]}, "samples": [],
       "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
       "steps": {
         "tr": ["Savaşçı II'den başla.", "Ön önkolu ön uyluğa ya da eli bloğa koy.", "Üst kolu kulağın üzerinden uzatarak topuktan parmak uçlarına tek çizgi oluştur."],
@@ -130,6 +138,7 @@
     {
       "id": "vrksasana", "sanskrit": "Vrksasana", "tr": "Ağaç Duruşu", "en": "Tree Pose",
       "category": "balance", "level": "beginner",
+      "ref": {"h": [178, 125], "k": [178, 45], "t": 3, "l": [0, 40]}, "samples": [],
       "hold": { "tr": "Her yön 5–8 nefes", "en": "5–8 breaths each side" },
       "steps": {
         "tr": ["Ağırlığı bir ayağa ver.", "Diğer ayak tabanını iç bileğe, baldıra ya da uyluğa koy; dize değil.", "Elleri göğüste birleştir ya da yukarı uzat, sabit bir noktaya bak."],
@@ -144,6 +153,7 @@
     {
       "id": "garudasana", "sanskrit": "Garudasana", "tr": "Kartal Duruşu", "en": "Eagle Pose",
       "category": "balance", "level": "intermediate",
+      "ref": {"e": 75, "h": 110, "k": 130, "t": 15}, "samples": [],
       "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
       "steps": {
         "tr": ["Dizleri bük, bir bacağı diğerinin üzerine sar.", "Kolları önde çaprazla, dirsekleri ve mümkünse avuçları birleştir.", "Dirsekleri kaldır, kalçayı biraz daha aşağı indir."],
@@ -158,6 +168,7 @@
     {
       "id": "virabhadrasana-3", "sanskrit": "Virabhadrasana III", "tr": "Savaşçı III", "en": "Warrior III",
       "category": "balance", "level": "intermediate",
+      "ref": {"e": 178, "s": 170, "h": [95, 175], "k": 178, "t": 90, "l": [0, 95], "a": 90}, "samples": [],
       "hold": { "tr": "Her yön 3–5 nefes", "en": "3–5 breaths each side" },
       "steps": {
         "tr": ["Ağırlığı bir ayağa ver, gövdeyi öne eğ.", "Arka bacağı kalça hizasına kadar kaldır.", "Kolları öne ya da yana uzat; kalçalar yere paralel kalsın."],
@@ -172,6 +183,7 @@
     {
       "id": "phalakasana", "sanskrit": "Phalakasana", "tr": "Plank Duruşu", "en": "Plank Pose",
       "category": "balance", "level": "beginner",
+      "ref": {"e": 175, "s": 80, "h": 175, "k": 178, "t": 75, "l": 75, "a": 5}, "samples": [],
       "hold": { "tr": "20–30 saniye", "en": "20–30 seconds" },
       "steps": {
         "tr": ["Eller omuzların altında, bacaklar geride düz.", "Baştan topuğa düz bir çizgi oluştur.", "Karın kaslarını içe çek, kalçayı düşürme."],
@@ -186,6 +198,7 @@
     {
       "id": "vasisthasana", "sanskrit": "Vasisthasana", "tr": "Yan Plank", "en": "Side Plank",
       "category": "balance", "level": "intermediate",
+      "ref": {"e": 178, "k": 178, "h": 178, "t": 70, "l": 75, "a": [5, 175]}, "samples": [],
       "hold": { "tr": "Her yön 3–5 nefes", "en": "3–5 breaths each side" },
       "steps": {
         "tr": ["Plank'ten ağırlığı bir ele ve ayağın dış kenarına ver.", "Ayakları üst üste koy, kalçayı yukarı kaldır.", "Üst kolu tavana uzat."],
@@ -200,6 +213,7 @@
     {
       "id": "bakasana", "sanskrit": "Bakasana", "tr": "Karga Duruşu", "en": "Crow Pose",
       "category": "balance", "level": "advanced",
+      "ref": {"e": 100, "h": 40, "k": 40, "t": 110, "a": 10}, "samples": [],
       "hold": { "tr": "3–5 nefes", "en": "3–5 breaths" },
       "steps": {
         "tr": ["Çömel, elleri omuz genişliğinde yere koy.", "Dizleri üst kollara yerleştir, ağırlığı öne ver.", "Ayakları teker teker yerden kaldır, ileriye bak."],
@@ -214,6 +228,7 @@
     {
       "id": "sukhasana", "sanskrit": "Sukhasana", "tr": "Kolay Oturuş", "en": "Easy Seat",
       "category": "seated", "level": "beginner",
+      "ref": {"h": 95, "k": 30, "t": 0, "a": 10}, "samples": [],
       "hold": { "tr": "1–5 dakika", "en": "1–5 minutes" },
       "steps": {
         "tr": ["Bağdaş kurarak otur; gerekirse kalçanın altına battaniye koy.", "Omurgayı uzat, omuzları gevşet.", "Elleri dizlere bırak, nefesini izle."],
@@ -228,6 +243,7 @@
     {
       "id": "dandasana", "sanskrit": "Dandasana", "tr": "Asa Duruşu", "en": "Staff Pose",
       "category": "seated", "level": "beginner",
+      "ref": {"e": 178, "h": 90, "k": 178, "t": 3, "l": 90, "a": 5}, "samples": [],
       "hold": { "tr": "5 nefes", "en": "5 breaths" },
       "steps": {
         "tr": ["Bacaklar önde düz uzanmış şekilde otur.", "Elleri kalçanın yanında yere bastır.", "Ayak parmaklarını kendine çek, göğsü kaldır."],
@@ -242,6 +258,7 @@
     {
       "id": "paschimottanasana", "sanskrit": "Paschimottanasana", "tr": "Oturarak Öne Eğilme", "en": "Seated Forward Bend",
       "category": "seated", "level": "beginner",
+      "ref": {"h": 35, "k": 178, "t": 75, "l": 90, "a": 80}, "samples": [],
       "hold": { "tr": "8–10 nefes", "en": "8–10 breaths" },
       "steps": {
         "tr": ["Asa duruşundan nefes alırken omurgayı uzat.", "Nefes verirken kalçadan öne eğil.", "Elleri bacaklara, bileklere ya da ayaklara koy; dizler bükülebilir."],
@@ -256,6 +273,7 @@
     {
       "id": "janu-sirsasana", "sanskrit": "Janu Sirsasana", "tr": "Baş-Diz Duruşu", "en": "Head-to-Knee Pose",
       "category": "seated", "level": "beginner",
+      "ref": {"h": 40, "k": [178, 40], "t": 75, "l": [90, null]}, "samples": [],
       "hold": { "tr": "Her yön 5–8 nefes", "en": "5–8 breaths each side" },
       "steps": {
         "tr": ["Bir bacak düz, diğer ayak tabanı iç uyluğa yaslı otur.", "Gövdeyi düz bacağa çevir.", "Nefes verirken düz bacağın üzerine öne eğil."],
@@ -270,6 +288,7 @@
     {
       "id": "baddha-konasana", "sanskrit": "Baddha Konasana", "tr": "Kelebek Duruşu", "en": "Bound Angle (Butterfly)",
       "category": "seated", "level": "beginner",
+      "ref": {"h": 80, "k": 35, "t": 3}, "samples": [],
       "hold": { "tr": "1–2 dakika", "en": "1–2 minutes" },
       "steps": {
         "tr": ["Ayak tabanlarını birleştirip dizleri yana bırak.", "Ayakları ellerinle tut, omurgayı uzat.", "İstersen öne eğil; dizleri bastırma."],
@@ -284,6 +303,7 @@
     {
       "id": "ardha-matsyendrasana", "sanskrit": "Ardha Matsyendrasana", "tr": "Yarım Omurga Burgusu", "en": "Half Lord of the Fishes",
       "category": "seated", "level": "intermediate",
+      "ref": {"h": [60, 90], "k": 40, "t": 5}, "samples": [],
       "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
       "steps": {
         "tr": ["Bir ayağı karşı dizin dışına bas.", "Nefes alırken uzan, nefes verirken bükülmüş dize doğru dön.", "Dirseği dizin dışına yerleştir, arkadaki eli yere koy."],
@@ -298,6 +318,7 @@
     {
       "id": "eka-pada-rajakapotasana", "sanskrit": "Eka Pada Rajakapotasana", "tr": "Güvercin Duruşu", "en": "Pigeon Pose",
       "category": "seated", "level": "intermediate",
+      "ref": {"h": [60, 170], "k": [40, 178], "t": 10, "l": [60, 90]}, "samples": [],
       "hold": { "tr": "Her yön 1–2 dakika", "en": "1–2 minutes each side" },
       "steps": {
         "tr": ["Aşağı bakan köpekten bir dizi ellerin arasına getir.", "Arka bacağı geride düz uzat.", "Kalçaları dengele, istersen önkollar üzerine öne eğil."],
@@ -312,6 +333,7 @@
     {
       "id": "marjaryasana-bitilasana", "sanskrit": "Marjaryasana–Bitilasana", "tr": "Kedi–İnek", "en": "Cat–Cow",
       "category": "backbend", "level": "beginner",
+      "ref": {"e": 175, "s": 85, "h": 90, "k": 90, "t": 90, "l": 55, "a": 5}, "samples": [],
       "hold": { "tr": "5–10 tur", "en": "5–10 rounds" },
       "steps": {
         "tr": ["Eller omuz, dizler kalça altında dört ayak pozisyonuna gel.", "Nefes alırken göğsü öne, kuyruk sokumunu yukarı aç (inek).", "Nefes verirken sırtı yuvarla, çeneyi göğse getir (kedi)."],
@@ -326,6 +348,7 @@
     {
       "id": "bhujangasana", "sanskrit": "Bhujangasana", "tr": "Kobra Duruşu", "en": "Cobra Pose",
       "category": "backbend", "level": "beginner",
+      "ref": {"e": 110, "s": 30, "h": 160, "k": 178, "t": 70, "l": 92, "a": 15}, "samples": [],
       "hold": { "tr": "3–5 nefes", "en": "3–5 breaths" },
       "steps": {
         "tr": ["Yüzüstü uzan, elleri göğsün yanına koy.", "Bacakları ve ayak üstlerini yere bastır.", "Nefes alırken göğsü kaldır; dirsekler hafif bükülü ve gövdeye yakın kalsın."],
@@ -340,6 +363,7 @@
     {
       "id": "urdhva-mukha-svanasana", "sanskrit": "Urdhva Mukha Svanasana", "tr": "Yukarı Bakan Köpek", "en": "Upward-Facing Dog",
       "category": "backbend", "level": "intermediate",
+      "ref": {"e": 175, "s": 40, "h": 155, "k": 175, "t": 65, "l": 90, "a": 5}, "samples": [],
       "hold": { "tr": "1–3 nefes", "en": "1–3 breaths" },
       "steps": {
         "tr": ["Yüzüstü, eller bel hizasında yere.", "Kolları düzleştirip göğsü ve uylukları yerden kaldır.", "Omuzları kulaklardan uzaklaştır, ileri ve hafif yukarı bak."],
@@ -354,6 +378,7 @@
     {
       "id": "setu-bandha-sarvangasana", "sanskrit": "Setu Bandha Sarvangasana", "tr": "Köprü Duruşu", "en": "Bridge Pose",
       "category": "backbend", "level": "beginner",
+      "ref": {"h": 170, "k": 85, "t": 115, "l": 35}, "samples": [],
       "hold": { "tr": "5–8 nefes", "en": "5–8 breaths" },
       "steps": {
         "tr": ["Sırtüstü uzan, dizleri bük, ayaklar kalça genişliğinde.", "Ayaklara bastırarak kalçayı yukarı kaldır.", "Elleri altında birleştir ya da sakrumun altına blok koy."],
@@ -368,6 +393,7 @@
     {
       "id": "ustrasana", "sanskrit": "Ustrasana", "tr": "Deve Duruşu", "en": "Camel Pose",
       "category": "backbend", "level": "intermediate",
+      "ref": {"e": 178, "h": 165, "k": 90, "t": 25, "a": 20}, "samples": [],
       "hold": { "tr": "3–5 nefes", "en": "3–5 breaths" },
       "steps": {
         "tr": ["Dizler üzerinde, kalçalar dizlerin üzerinde dur.", "Elleri bel arkasına koy, göğsü yukarı kaldır.", "Hazırsan elleri topuklara indir; kalçayı öne it."],
@@ -382,6 +408,7 @@
     {
       "id": "dhanurasana", "sanskrit": "Dhanurasana", "tr": "Yay Duruşu", "en": "Bow Pose",
       "category": "backbend", "level": "intermediate",
+      "ref": {"e": 178, "h": 150, "k": 60, "t": 75, "a": 120}, "samples": [],
       "hold": { "tr": "3–5 nefes", "en": "3–5 breaths" },
       "steps": {
         "tr": ["Yüzüstü uzan, dizleri bük ve ayak bileklerini tut.", "Ayakları ellere doğru iterek göğsü ve dizleri kaldır.", "Nefesini akıcı tut, dizleri çok açma."],
@@ -396,6 +423,7 @@
     {
       "id": "viparita-karani", "sanskrit": "Viparita Karani", "tr": "Bacaklar Duvara", "en": "Legs Up the Wall",
       "category": "inversion", "level": "beginner",
+      "ref": {"h": 95, "k": 178, "t": 90, "l": 178}, "samples": [],
       "hold": { "tr": "5–10 dakika", "en": "5–10 minutes" },
       "steps": {
         "tr": ["Yan oturup kalçayı duvara yaklaştır.", "Sırtüstü uzanırken bacakları duvara kaldır.", "Kolları yana bırak, gözlerini kapat."],
@@ -410,6 +438,7 @@
     {
       "id": "halasana", "sanskrit": "Halasana", "tr": "Saban Duruşu", "en": "Plough Pose",
       "category": "inversion", "level": "advanced",
+      "ref": {"h": 45, "k": 178, "t": 170, "l": 35}, "samples": [],
       "hold": { "tr": "5–10 nefes", "en": "5–10 breaths" },
       "steps": {
         "tr": ["Sırtüstü uzan, omuzların altına katlanmış battaniye koy.", "Bacakları kaldırıp başın arkasına doğru indir.", "Ayak parmaklarını yere ya da bir sandalyeye koy; boynu çevirme."],
@@ -424,6 +453,7 @@
     {
       "id": "salamba-sarvangasana", "sanskrit": "Salamba Sarvangasana", "tr": "Omuz Duruşu", "en": "Supported Shoulder Stand",
       "category": "inversion", "level": "advanced",
+      "ref": {"h": 170, "k": 178, "t": 175, "l": 178}, "samples": [],
       "hold": { "tr": "30 saniye – 3 dakika", "en": "30 seconds – 3 minutes" },
       "steps": {
         "tr": ["Omuzlar katlanmış battaniye üzerinde, baş yerde uzan.", "Bacakları kaldır, elleri sırtına koyarak destekle.", "Bacakları yukarı uzat; ağırlık boyunda değil omuzlarda olsun."],
@@ -438,6 +468,7 @@
     {
       "id": "sirsasana", "sanskrit": "Salamba Sirsasana", "tr": "Baş Duruşu", "en": "Supported Headstand",
       "category": "inversion", "level": "advanced",
+      "ref": {"e": 80, "h": 175, "k": 178, "t": 178, "l": 178, "a": 20}, "samples": [],
       "hold": { "tr": "10 nefes – 3 dakika", "en": "10 breaths – 3 minutes" },
       "steps": {
         "tr": ["Önkolları yere koy, parmakları birbirine geçir.", "Başın tepesini ellerin arasına yerleştir, kalçayı kaldırıp ayakları yaklaştır.", "Gövde gücüyle bacakları kontrollü şekilde yukarı kaldır."],
@@ -452,6 +483,7 @@
     {
       "id": "balasana", "sanskrit": "Balasana", "tr": "Çocuk Duruşu", "en": "Child's Pose",
       "category": "restorative", "level": "beginner",
+      "ref": {"e": 170, "s": 160, "h": 35, "k": 25, "t": 115, "a": 85}, "samples": [],
       "hold": { "tr": "1–3 dakika", "en": "1–3 minutes" },
       "steps": {
         "tr": ["Dizler üzerinde otur, ayak başparmakları birleşsin.", "Dizleri istediğin kadar aç, gövdeyi öne bırak.", "Alnı yere ya da yastığa koy, kolları öne uzat ya da yanına bırak."],
@@ -466,6 +498,7 @@
     {
       "id": "supta-matsyendrasana", "sanskrit": "Supta Matsyendrasana", "tr": "Sırtüstü Burgu", "en": "Supine Twist",
       "category": "restorative", "level": "beginner",
+      "ref": {"h": [90, 170], "k": [90, 178], "t": 90}, "samples": [],
       "hold": { "tr": "Her yön 1–2 dakika", "en": "1–2 minutes each side" },
       "steps": {
         "tr": ["Sırtüstü uzan, dizleri göğse çek.", "Dizleri bir yana bırak, kolları yana aç.", "İstersen başı karşı tarafa çevir."],
@@ -480,6 +513,7 @@
     {
       "id": "ananda-balasana", "sanskrit": "Ananda Balasana", "tr": "Mutlu Bebek", "en": "Happy Baby",
       "category": "restorative", "level": "beginner",
+      "ref": {"h": 50, "k": 90, "t": 90, "l": 170, "a": 170}, "samples": [],
       "hold": { "tr": "1 dakika", "en": "1 minute" },
       "steps": {
         "tr": ["Sırtüstü uzan, dizleri göğsün yanlarına çek.", "Ayakların dış kenarlarını ya da baldırları tut.", "Kuyruk sokumunu yere bırak, istersen hafifçe sallan."],
@@ -494,6 +528,7 @@
     {
       "id": "savasana", "sanskrit": "Savasana", "tr": "Son Dinlenme", "en": "Corpse Pose (Final Rest)",
       "category": "restorative", "level": "beginner",
+      "ref": {"e": 170, "s": 25, "h": 178, "k": 178, "t": 90, "l": 90, "a": 85}, "samples": [],
       "hold": { "tr": "5–10 dakika", "en": "5–10 minutes" },
       "steps": {
         "tr": ["Sırtüstü uzan, bacakları ve kolları rahatça aç.", "Avuçlar yukarı bakarken gözlerini kapat.", "Nefesi kontrol etmeyi bırak, tüm bedeni gevşet."],
@@ -504,6 +539,86 @@
         "en": ["Lets the practice settle", "Reduces stress"]
       },
       "cautions": { "tr": "Bel ağrısında dizlerin altına rulo koy; hamilelikte sol yanına yat.", "en": "With back pain, put a bolster under the knees; in pregnancy lie on your left side." }
+    },
+    {
+      "id": "urdhva-hastasana", "sanskrit": "Urdhva Hastasana", "tr": "", "en": "Upward Salute",
+      "category": "standing", "level": "beginner", "draft": true,
+      "ref": {"e": 175, "s": 170, "h": 178, "k": 178, "t": 5, "l": 0, "a": 175}, "samples": []
+    },
+    {
+      "id": "ardha-uttanasana", "sanskrit": "Ardha Uttanasana", "tr": "", "en": "Half Forward Fold",
+      "category": "standing", "level": "beginner", "draft": true,
+      "ref": {"s": 80, "h": 90, "k": 175, "t": 95, "l": 5, "a": 10}, "samples": []
+    },
+    {
+      "id": "viparita-virabhadrasana", "sanskrit": "Viparita Virabhadrasana", "tr": "", "en": "Reverse Warrior",
+      "category": "standing", "level": "beginner", "draft": true,
+      "ref": {"e": 178, "h": [110, 140], "k": [100, 178], "t": 25, "l": [35, 40], "a": [15, 170]}, "samples": []
+    },
+    {
+      "id": "parsvottanasana", "sanskrit": "Parsvottanasana", "tr": "", "en": "Pyramid Pose",
+      "category": "standing", "level": "intermediate", "draft": true,
+      "ref": {"h": 40, "k": 178, "t": 150, "l": 25}, "samples": []
+    },
+    {
+      "id": "prasarita-padottanasana", "sanskrit": "Prasarita Padottanasana", "tr": "", "en": "Wide-Legged Forward Bend",
+      "category": "standing", "level": "beginner", "draft": true,
+      "ref": {"h": 45, "k": 178, "t": 165, "l": 25, "a": 10}, "samples": []
+    },
+    {
+      "id": "anjaneyasana", "sanskrit": "Anjaneyasana", "tr": "", "en": "Low Lunge",
+      "category": "standing", "level": "beginner", "draft": true,
+      "ref": {"e": 175, "h": [90, 175], "k": [90, 120], "t": 5, "l": [30, 70], "a": 170}, "samples": []
+    },
+    {
+      "id": "malasana", "sanskrit": "Malasana", "tr": "", "en": "Garland Pose",
+      "category": "standing", "level": "beginner", "draft": true,
+      "ref": {"e": 90, "h": 45, "k": 30, "t": 20}, "samples": []
+    },
+    {
+      "id": "ardha-chandrasana", "sanskrit": "Ardha Chandrasana", "tr": "", "en": "Half Moon Pose",
+      "category": "balance", "level": "intermediate", "draft": true,
+      "ref": {"s": 90, "k": 178, "t": 85, "l": [0, 95], "a": [5, 175]}, "samples": []
+    },
+    {
+      "id": "natarajasana", "sanskrit": "Natarajasana", "tr": "", "en": "Dancer Pose",
+      "category": "balance", "level": "intermediate", "draft": true,
+      "ref": {"k": [178, 70], "t": 50, "l": [0, 120]}, "samples": []
+    },
+    {
+      "id": "navasana", "sanskrit": "Navasana", "tr": "", "en": "Boat Pose",
+      "category": "seated", "level": "intermediate", "draft": true,
+      "ref": {"h": 65, "k": 170, "t": 35, "l": 120, "a": 80}, "samples": []
+    },
+    {
+      "id": "gomukhasana", "sanskrit": "Gomukhasana", "tr": "", "en": "Cow Face Pose",
+      "category": "seated", "level": "beginner", "draft": true,
+      "ref": {"e": 40, "k": 30, "t": 0}, "samples": []
+    },
+    {
+      "id": "chaturanga-dandasana", "sanskrit": "Chaturanga Dandasana", "tr": "", "en": "Four-Limbed Staff Pose",
+      "category": "balance", "level": "intermediate", "draft": true,
+      "ref": {"e": 90, "s": 25, "h": 178, "k": 178, "t": 88, "l": 88, "a": 15}, "samples": []
+    },
+    {
+      "id": "salabhasana", "sanskrit": "Salabhasana", "tr": "", "en": "Locust Pose",
+      "category": "backbend", "level": "beginner", "draft": true,
+      "ref": {"h": 165, "k": 178, "t": 80, "l": 95, "a": 95}, "samples": []
+    },
+    {
+      "id": "urdhva-dhanurasana", "sanskrit": "Urdhva Dhanurasana", "tr": "", "en": "Wheel Pose",
+      "category": "backbend", "level": "advanced", "draft": true,
+      "ref": {"e": 175, "k": 90, "t": 95, "l": 30, "a": 30}, "samples": []
+    },
+    {
+      "id": "apanasana", "sanskrit": "Apanasana", "tr": "", "en": "Knees-to-Chest Pose",
+      "category": "restorative", "level": "beginner", "draft": true,
+      "ref": {"h": 40, "k": 45, "t": 90}, "samples": []
+    },
+    {
+      "id": "supta-baddha-konasana", "sanskrit": "Supta Baddha Konasana", "tr": "", "en": "Reclining Bound Angle Pose",
+      "category": "restorative", "level": "beginner", "draft": true,
+      "ref": {"h": 110, "k": 35, "t": 90}, "samples": []
     }
   ]
 }
