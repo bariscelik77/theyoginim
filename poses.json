@@ -1,0 +1,509 @@
+{
+  "version": 1,
+  "updated": "2026-11-26",
+  "categories": [
+    { "id": "standing",    "tr": "Ayakta",          "en": "Standing" },
+    { "id": "balance",     "tr": "Denge & Kol",     "en": "Balance & arm" },
+    { "id": "seated",      "tr": "Oturarak",        "en": "Seated" },
+    { "id": "backbend",    "tr": "Geriye Eğilme",   "en": "Backbends" },
+    { "id": "inversion",   "tr": "Ters Duruşlar",   "en": "Inversions" },
+    { "id": "restorative", "tr": "Dinlendirici",    "en": "Restorative" }
+  ],
+  "levels": [
+    { "id": "beginner",     "tr": "Başlangıç", "en": "Beginner" },
+    { "id": "intermediate", "tr": "Orta",      "en": "Intermediate" },
+    { "id": "advanced",     "tr": "İleri",     "en": "Advanced" }
+  ],
+  "poses": [
+    {
+      "id": "tadasana", "sanskrit": "Tadasana", "tr": "Dağ Duruşu", "en": "Mountain Pose",
+      "category": "standing", "level": "beginner",
+      "hold": { "tr": "5–10 nefes", "en": "5–10 breaths" },
+      "steps": {
+        "tr": ["Ayaklarını kalça genişliğinde aç, ağırlığı iki ayağa eşit dağıt.", "Dizleri hafifçe yumuşat, kuyruk sokumunu aşağı uzat.", "Omuzları gevşet, başın tepesinden yukarı doğru uzan."],
+        "en": ["Stand with feet hip-width apart, weight even on both feet.", "Soften the knees and lengthen the tailbone down.", "Relax the shoulders and reach up through the crown of the head."]
+      },
+      "benefits": {
+        "tr": ["Duruş farkındalığını geliştirir", "Bacakları ve gövdeyi güçlendirir"],
+        "en": ["Builds postural awareness", "Strengthens legs and torso"]
+      },
+      "cautions": { "tr": "Baş dönmesi varsa duvar yanında çalış.", "en": "If you feel dizzy, practise near a wall." }
+    },
+    {
+      "id": "uttanasana", "sanskrit": "Uttanasana", "tr": "Ayakta Öne Eğilme", "en": "Standing Forward Fold",
+      "category": "standing", "level": "beginner",
+      "hold": { "tr": "5–8 nefes", "en": "5–8 breaths" },
+      "steps": {
+        "tr": ["Dağ duruşundan nefes verirken kalçadan öne katlan.", "Dizleri gerektiği kadar bük, gövdeyi bacaklara bırak.", "Başı ve boynu tamamen gevşet."],
+        "en": ["From Mountain Pose, exhale and fold forward from the hips.", "Bend the knees as much as you need and rest the torso on the thighs.", "Let the head and neck hang completely."]
+      },
+      "benefits": {
+        "tr": ["Bacak arkasını ve sırtı esnetir", "Zihni sakinleştirir"],
+        "en": ["Stretches hamstrings and back", "Calms the mind"]
+      },
+      "cautions": { "tr": "Bel fıtığında dizleri bükülü tut ve yavaş kalk.", "en": "With a disc problem keep knees bent and come up slowly." }
+    },
+    {
+      "id": "adho-mukha-svanasana", "sanskrit": "Adho Mukha Svanasana", "tr": "Aşağı Bakan Köpek", "en": "Downward-Facing Dog",
+      "category": "standing", "level": "beginner",
+      "hold": { "tr": "5–10 nefes", "en": "5–10 breaths" },
+      "steps": {
+        "tr": ["Dört ayak pozisyonundan ayak parmaklarını yere bastır.", "Kalçayı yukarı ve geriye kaldırarak ters V şekli oluştur.", "Elleri yere it, topukları zemine doğru uzat; dizler bükülebilir."],
+        "en": ["From all fours, tuck the toes under.", "Lift the hips up and back into an inverted V.", "Press the hands down and reach the heels towards the floor; knees may bend."]
+      },
+      "benefits": {
+        "tr": ["Omuzları ve kolları güçlendirir", "Bacak arkasını ve baldırları esnetir"],
+        "en": ["Strengthens shoulders and arms", "Stretches hamstrings and calves"]
+      },
+      "cautions": { "tr": "Bilek ağrısında önkollar üzerinde yap.", "en": "With wrist pain, practise on the forearms." }
+    },
+    {
+      "id": "virabhadrasana-1", "sanskrit": "Virabhadrasana I", "tr": "Savaşçı I", "en": "Warrior I",
+      "category": "standing", "level": "beginner",
+      "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
+      "steps": {
+        "tr": ["Bir ayağı geniş bir adımla geriye al, arka ayağı 45° çevir.", "Ön dizi bilek hizasında bük, kalçayı öne çevir.", "Kolları başın üzerine uzat, göğsü aç."],
+        "en": ["Step one foot well back and turn it out about 45°.", "Bend the front knee over the ankle and square the hips forward.", "Reach the arms overhead and lift the chest."]
+      },
+      "benefits": {
+        "tr": ["Bacakları güçlendirir", "Kalça fleksörlerini açar"],
+        "en": ["Strengthens the legs", "Opens the hip flexors"]
+      },
+      "cautions": { "tr": "Omuz sorununda elleri kalçada tut.", "en": "With shoulder issues keep hands on the hips." }
+    },
+    {
+      "id": "virabhadrasana-2", "sanskrit": "Virabhadrasana II", "tr": "Savaşçı II", "en": "Warrior II",
+      "category": "standing", "level": "beginner",
+      "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
+      "steps": {
+        "tr": ["Bacakları geniş aç; ön ayak öne, arka ayak hafif içe dönük.", "Ön dizi bük, diz ayak bileğinin üzerinde kalsın.", "Kolları omuz hizasında yana aç, ön elin üzerinden bak."],
+        "en": ["Take a wide stance, front foot forward, back foot slightly in.", "Bend the front knee so it stays over the ankle.", "Open the arms at shoulder height and gaze over the front hand."]
+      },
+      "benefits": {
+        "tr": ["Dayanıklılık ve odak kazandırır", "Kalçaları açar"],
+        "en": ["Builds stamina and focus", "Opens the hips"]
+      },
+      "cautions": { "tr": "Diz ağrısında bükülmeyi azalt.", "en": "With knee pain, reduce the bend." }
+    },
+    {
+      "id": "trikonasana", "sanskrit": "Utthita Trikonasana", "tr": "Üçgen Duruşu", "en": "Triangle Pose",
+      "category": "standing", "level": "beginner",
+      "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
+      "steps": {
+        "tr": ["Bacaklar geniş ve düz; ön ayak öne dönük.", "Gövdeyi ön bacağın üzerine uzatıp yana eğil.", "Alt eli kaval kemiğine ya da bloğa koy, üst kolu tavana uzat."],
+        "en": ["Stand with legs wide and straight, front foot turned forward.", "Reach the torso out over the front leg and tilt sideways.", "Rest the lower hand on the shin or a block and reach the top arm up."]
+      },
+      "benefits": {
+        "tr": ["Gövde yanlarını ve bacakları esnetir", "Dengeyi geliştirir"],
+        "en": ["Stretches the side body and legs", "Improves balance"]
+      },
+      "cautions": { "tr": "Boyun sorununda yere bak.", "en": "With neck issues, look down." }
+    },
+    {
+      "id": "utkatasana", "sanskrit": "Utkatasana", "tr": "Sandalye Duruşu", "en": "Chair Pose",
+      "category": "standing", "level": "beginner",
+      "hold": { "tr": "5 nefes", "en": "5 breaths" },
+      "steps": {
+        "tr": ["Ayaklar bitişik ya da kalça genişliğinde dur.", "Dizleri bük, kalçayı sandalyeye oturur gibi geri gönder.", "Kolları yukarı uzat, ağırlık topuklarda kalsın."],
+        "en": ["Stand with feet together or hip-width apart.", "Bend the knees and send the hips back as if sitting on a chair.", "Reach the arms up and keep the weight in the heels."]
+      },
+      "benefits": {
+        "tr": ["Bacakları ve kalçaları güçlendirir", "Vücudu ısıtır"],
+        "en": ["Strengthens legs and glutes", "Builds heat"]
+      },
+      "cautions": { "tr": "Diz sorununda daha az bük.", "en": "With knee problems, bend less." }
+    },
+    {
+      "id": "parsvakonasana", "sanskrit": "Utthita Parsvakonasana", "tr": "Genişletilmiş Yan Açı", "en": "Extended Side Angle",
+      "category": "standing", "level": "intermediate",
+      "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
+      "steps": {
+        "tr": ["Savaşçı II'den başla.", "Ön önkolu ön uyluğa ya da eli bloğa koy.", "Üst kolu kulağın üzerinden uzatarak topuktan parmak uçlarına tek çizgi oluştur."],
+        "en": ["Start in Warrior II.", "Rest the front forearm on the thigh or the hand on a block.", "Reach the top arm over the ear in one line from heel to fingertips."]
+      },
+      "benefits": {
+        "tr": ["Gövde yanlarını uzatır", "Bacakları güçlendirir"],
+        "en": ["Lengthens the side body", "Strengthens the legs"]
+      },
+      "cautions": { "tr": "Omuz ağrısında üst eli kalçada tut.", "en": "With shoulder pain keep the top hand on the hip." }
+    },
+    {
+      "id": "vrksasana", "sanskrit": "Vrksasana", "tr": "Ağaç Duruşu", "en": "Tree Pose",
+      "category": "balance", "level": "beginner",
+      "hold": { "tr": "Her yön 5–8 nefes", "en": "5–8 breaths each side" },
+      "steps": {
+        "tr": ["Ağırlığı bir ayağa ver.", "Diğer ayak tabanını iç bileğe, baldıra ya da uyluğa koy; dize değil.", "Elleri göğüste birleştir ya da yukarı uzat, sabit bir noktaya bak."],
+        "en": ["Shift your weight onto one foot.", "Place the other sole on the inner ankle, calf or thigh, never on the knee.", "Bring hands to the chest or overhead and fix your gaze on one point."]
+      },
+      "benefits": {
+        "tr": ["Dengeyi ve odağı geliştirir", "Ayak bileklerini güçlendirir"],
+        "en": ["Improves balance and focus", "Strengthens the ankles"]
+      },
+      "cautions": { "tr": "Denge sorununda duvara yakın çalış.", "en": "If balance is a problem, practise next to a wall." }
+    },
+    {
+      "id": "garudasana", "sanskrit": "Garudasana", "tr": "Kartal Duruşu", "en": "Eagle Pose",
+      "category": "balance", "level": "intermediate",
+      "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
+      "steps": {
+        "tr": ["Dizleri bük, bir bacağı diğerinin üzerine sar.", "Kolları önde çaprazla, dirsekleri ve mümkünse avuçları birleştir.", "Dirsekleri kaldır, kalçayı biraz daha aşağı indir."],
+        "en": ["Bend the knees and wrap one leg over the other.", "Cross the arms in front, joining elbows and, if possible, palms.", "Lift the elbows and sink the hips a little lower."]
+      },
+      "benefits": {
+        "tr": ["Omuzları ve sırtın üst kısmını açar", "Dengeyi geliştirir"],
+        "en": ["Opens shoulders and upper back", "Improves balance"]
+      },
+      "cautions": { "tr": "Diz sorununda bacakları sarmadan ayak parmağını yere koy.", "en": "With knee issues, cross the leg with the toes on the floor instead of wrapping." }
+    },
+    {
+      "id": "virabhadrasana-3", "sanskrit": "Virabhadrasana III", "tr": "Savaşçı III", "en": "Warrior III",
+      "category": "balance", "level": "intermediate",
+      "hold": { "tr": "Her yön 3–5 nefes", "en": "3–5 breaths each side" },
+      "steps": {
+        "tr": ["Ağırlığı bir ayağa ver, gövdeyi öne eğ.", "Arka bacağı kalça hizasına kadar kaldır.", "Kolları öne ya da yana uzat; kalçalar yere paralel kalsın."],
+        "en": ["Shift weight onto one foot and tip the torso forward.", "Lift the back leg to hip height.", "Reach the arms forward or out to the sides, hips level with the floor."]
+      },
+      "benefits": {
+        "tr": ["Destek bacağını ve gövdeyi güçlendirir", "Odak kazandırır"],
+        "en": ["Strengthens the standing leg and core", "Builds focus"]
+      },
+      "cautions": { "tr": "Elleri bloklara ya da duvara koyarak başla.", "en": "Begin with hands on blocks or a wall." }
+    },
+    {
+      "id": "phalakasana", "sanskrit": "Phalakasana", "tr": "Plank Duruşu", "en": "Plank Pose",
+      "category": "balance", "level": "beginner",
+      "hold": { "tr": "20–30 saniye", "en": "20–30 seconds" },
+      "steps": {
+        "tr": ["Eller omuzların altında, bacaklar geride düz.", "Baştan topuğa düz bir çizgi oluştur.", "Karın kaslarını içe çek, kalçayı düşürme."],
+        "en": ["Hands under the shoulders, legs straight behind you.", "Make one straight line from head to heels.", "Draw the belly in and don't let the hips sag."]
+      },
+      "benefits": {
+        "tr": ["Karın ve kol kaslarını güçlendirir", "Duruşu destekler"],
+        "en": ["Strengthens core and arms", "Supports posture"]
+      },
+      "cautions": { "tr": "Gerekirse dizleri yere indir.", "en": "Lower the knees to the floor if needed." }
+    },
+    {
+      "id": "vasisthasana", "sanskrit": "Vasisthasana", "tr": "Yan Plank", "en": "Side Plank",
+      "category": "balance", "level": "intermediate",
+      "hold": { "tr": "Her yön 3–5 nefes", "en": "3–5 breaths each side" },
+      "steps": {
+        "tr": ["Plank'ten ağırlığı bir ele ve ayağın dış kenarına ver.", "Ayakları üst üste koy, kalçayı yukarı kaldır.", "Üst kolu tavana uzat."],
+        "en": ["From Plank, shift weight onto one hand and the outer edge of the foot.", "Stack the feet and lift the hips.", "Reach the top arm to the ceiling."]
+      },
+      "benefits": {
+        "tr": ["Yan karın kaslarını ve bilekleri güçlendirir"],
+        "en": ["Strengthens obliques and wrists"]
+      },
+      "cautions": { "tr": "Alt dizi yere koyarak kolaylaştır; bilek ağrısında kaçın.", "en": "Make it easier with the lower knee down; avoid with wrist pain." }
+    },
+    {
+      "id": "bakasana", "sanskrit": "Bakasana", "tr": "Karga Duruşu", "en": "Crow Pose",
+      "category": "balance", "level": "advanced",
+      "hold": { "tr": "3–5 nefes", "en": "3–5 breaths" },
+      "steps": {
+        "tr": ["Çömel, elleri omuz genişliğinde yere koy.", "Dizleri üst kollara yerleştir, ağırlığı öne ver.", "Ayakları teker teker yerden kaldır, ileriye bak."],
+        "en": ["Squat and place the hands shoulder-width apart.", "Rest the knees on the upper arms and lean forward.", "Lift one foot then the other, gaze forward."]
+      },
+      "benefits": {
+        "tr": ["Kolları, bilekleri ve gövdeyi güçlendirir", "Özgüven kazandırır"],
+        "en": ["Strengthens arms, wrists and core", "Builds confidence"]
+      },
+      "cautions": { "tr": "Önüne bir yastık koy; bilek sorunu ya da hamilelikte yapma.", "en": "Put a cushion in front of you; avoid with wrist problems or in pregnancy." }
+    },
+    {
+      "id": "sukhasana", "sanskrit": "Sukhasana", "tr": "Kolay Oturuş", "en": "Easy Seat",
+      "category": "seated", "level": "beginner",
+      "hold": { "tr": "1–5 dakika", "en": "1–5 minutes" },
+      "steps": {
+        "tr": ["Bağdaş kurarak otur; gerekirse kalçanın altına battaniye koy.", "Omurgayı uzat, omuzları gevşet.", "Elleri dizlere bırak, nefesini izle."],
+        "en": ["Sit cross-legged, with a folded blanket under the hips if needed.", "Lengthen the spine and relax the shoulders.", "Rest the hands on the knees and watch the breath."]
+      },
+      "benefits": {
+        "tr": ["Meditasyon ve nefes çalışması için temel", "Kalçaları nazikçe açar"],
+        "en": ["A base for meditation and breathwork", "Gently opens the hips"]
+      },
+      "cautions": { "tr": "Diz ağrısında dizlerin altına destek koy.", "en": "With knee pain, support the knees." }
+    },
+    {
+      "id": "dandasana", "sanskrit": "Dandasana", "tr": "Asa Duruşu", "en": "Staff Pose",
+      "category": "seated", "level": "beginner",
+      "hold": { "tr": "5 nefes", "en": "5 breaths" },
+      "steps": {
+        "tr": ["Bacaklar önde düz uzanmış şekilde otur.", "Elleri kalçanın yanında yere bastır.", "Ayak parmaklarını kendine çek, göğsü kaldır."],
+        "en": ["Sit with the legs straight out in front.", "Press the hands into the floor beside the hips.", "Flex the feet and lift the chest."]
+      },
+      "benefits": {
+        "tr": ["Sırt kaslarını güçlendirir", "Oturarak yapılan duruşlara hazırlar"],
+        "en": ["Strengthens the back muscles", "Prepares for seated poses"]
+      },
+      "cautions": { "tr": "Sırt yuvarlanıyorsa battaniye üzerine otur.", "en": "If the back rounds, sit on a blanket." }
+    },
+    {
+      "id": "paschimottanasana", "sanskrit": "Paschimottanasana", "tr": "Oturarak Öne Eğilme", "en": "Seated Forward Bend",
+      "category": "seated", "level": "beginner",
+      "hold": { "tr": "8–10 nefes", "en": "8–10 breaths" },
+      "steps": {
+        "tr": ["Asa duruşundan nefes alırken omurgayı uzat.", "Nefes verirken kalçadan öne eğil.", "Elleri bacaklara, bileklere ya da ayaklara koy; dizler bükülebilir."],
+        "en": ["From Staff Pose, inhale and lengthen the spine.", "Exhale and fold forward from the hips.", "Hold the legs, ankles or feet; knees may bend."]
+      },
+      "benefits": {
+        "tr": ["Bacak arkasını ve sırtı esnetir", "Sinir sistemini sakinleştirir"],
+        "en": ["Stretches hamstrings and back", "Calms the nervous system"]
+      },
+      "cautions": { "tr": "Bel fıtığında dizleri bük ve sırtı düz tut.", "en": "With a disc problem bend the knees and keep the back long." }
+    },
+    {
+      "id": "janu-sirsasana", "sanskrit": "Janu Sirsasana", "tr": "Baş-Diz Duruşu", "en": "Head-to-Knee Pose",
+      "category": "seated", "level": "beginner",
+      "hold": { "tr": "Her yön 5–8 nefes", "en": "5–8 breaths each side" },
+      "steps": {
+        "tr": ["Bir bacak düz, diğer ayak tabanı iç uyluğa yaslı otur.", "Gövdeyi düz bacağa çevir.", "Nefes verirken düz bacağın üzerine öne eğil."],
+        "en": ["Sit with one leg straight and the other sole against the inner thigh.", "Turn the torso towards the straight leg.", "Exhale and fold over the straight leg."]
+      },
+      "benefits": {
+        "tr": ["Bacak arkasını ve kasıkları esnetir"],
+        "en": ["Stretches hamstrings and groin"]
+      },
+      "cautions": { "tr": "Diz sorununda bükülü dizin altına destek koy.", "en": "With knee issues, support the bent knee." }
+    },
+    {
+      "id": "baddha-konasana", "sanskrit": "Baddha Konasana", "tr": "Kelebek Duruşu", "en": "Bound Angle (Butterfly)",
+      "category": "seated", "level": "beginner",
+      "hold": { "tr": "1–2 dakika", "en": "1–2 minutes" },
+      "steps": {
+        "tr": ["Ayak tabanlarını birleştirip dizleri yana bırak.", "Ayakları ellerinle tut, omurgayı uzat.", "İstersen öne eğil; dizleri bastırma."],
+        "en": ["Join the soles of the feet and let the knees fall open.", "Hold the feet and lengthen the spine.", "Fold forward if you like; don't push the knees down."]
+      },
+      "benefits": {
+        "tr": ["Kalçaları ve kasıkları açar", "Pelvis bölgesine kan akışını destekler"],
+        "en": ["Opens hips and groin", "Supports circulation in the pelvis"]
+      },
+      "cautions": { "tr": "Kasık sakatlığında dizlerin altına blok koy.", "en": "With a groin injury, put blocks under the knees." }
+    },
+    {
+      "id": "ardha-matsyendrasana", "sanskrit": "Ardha Matsyendrasana", "tr": "Yarım Omurga Burgusu", "en": "Half Lord of the Fishes",
+      "category": "seated", "level": "intermediate",
+      "hold": { "tr": "Her yön 5 nefes", "en": "5 breaths each side" },
+      "steps": {
+        "tr": ["Bir ayağı karşı dizin dışına bas.", "Nefes alırken uzan, nefes verirken bükülmüş dize doğru dön.", "Dirseği dizin dışına yerleştir, arkadaki eli yere koy."],
+        "en": ["Place one foot on the floor outside the opposite knee.", "Inhale to lengthen, exhale to twist towards the bent knee.", "Hook the elbow outside the knee and place the back hand on the floor."]
+      },
+      "benefits": {
+        "tr": ["Omurga hareketliliğini artırır", "Sindirimi destekler"],
+        "en": ["Improves spinal mobility", "Supports digestion"]
+      },
+      "cautions": { "tr": "Hamilelikte derin burgulardan kaçın.", "en": "Avoid deep twists in pregnancy." }
+    },
+    {
+      "id": "eka-pada-rajakapotasana", "sanskrit": "Eka Pada Rajakapotasana", "tr": "Güvercin Duruşu", "en": "Pigeon Pose",
+      "category": "seated", "level": "intermediate",
+      "hold": { "tr": "Her yön 1–2 dakika", "en": "1–2 minutes each side" },
+      "steps": {
+        "tr": ["Aşağı bakan köpekten bir dizi ellerin arasına getir.", "Arka bacağı geride düz uzat.", "Kalçaları dengele, istersen önkollar üzerine öne eğil."],
+        "en": ["From Downward Dog, bring one knee forward between the hands.", "Extend the back leg straight behind you.", "Level the hips and fold forward onto the forearms if you like."]
+      },
+      "benefits": {
+        "tr": ["Kalçaları ve kalça fleksörlerini derinden açar"],
+        "en": ["Deeply opens hips and hip flexors"]
+      },
+      "cautions": { "tr": "Diz ağrısında sırtüstü 4 figürü duruşunu tercih et.", "en": "With knee pain, use a reclined figure-four stretch instead." }
+    },
+    {
+      "id": "marjaryasana-bitilasana", "sanskrit": "Marjaryasana–Bitilasana", "tr": "Kedi–İnek", "en": "Cat–Cow",
+      "category": "backbend", "level": "beginner",
+      "hold": { "tr": "5–10 tur", "en": "5–10 rounds" },
+      "steps": {
+        "tr": ["Eller omuz, dizler kalça altında dört ayak pozisyonuna gel.", "Nefes alırken göğsü öne, kuyruk sokumunu yukarı aç (inek).", "Nefes verirken sırtı yuvarla, çeneyi göğse getir (kedi)."],
+        "en": ["Come to all fours, hands under shoulders, knees under hips.", "Inhale, open the chest and lift the tailbone (cow).", "Exhale, round the back and tuck the chin (cat)."]
+      },
+      "benefits": {
+        "tr": ["Omurgayı ısıtır ve hareketlendirir", "Nefesle hareketi birleştirir"],
+        "en": ["Warms up and mobilises the spine", "Links breath and movement"]
+      },
+      "cautions": { "tr": "Diz hassasiyetinde dizlerin altına battaniye koy.", "en": "For sensitive knees, pad them with a blanket." }
+    },
+    {
+      "id": "bhujangasana", "sanskrit": "Bhujangasana", "tr": "Kobra Duruşu", "en": "Cobra Pose",
+      "category": "backbend", "level": "beginner",
+      "hold": { "tr": "3–5 nefes", "en": "3–5 breaths" },
+      "steps": {
+        "tr": ["Yüzüstü uzan, elleri göğsün yanına koy.", "Bacakları ve ayak üstlerini yere bastır.", "Nefes alırken göğsü kaldır; dirsekler hafif bükülü ve gövdeye yakın kalsın."],
+        "en": ["Lie on your front with hands beside the chest.", "Press the legs and tops of the feet down.", "Inhale and lift the chest, elbows slightly bent and close to the body."]
+      },
+      "benefits": {
+        "tr": ["Sırt kaslarını güçlendirir", "Göğsü açar"],
+        "en": ["Strengthens back muscles", "Opens the chest"]
+      },
+      "cautions": { "tr": "Hamilelikte ve bel ağrısında yükseği zorlama.", "en": "In pregnancy or with low-back pain, don't push the height." }
+    },
+    {
+      "id": "urdhva-mukha-svanasana", "sanskrit": "Urdhva Mukha Svanasana", "tr": "Yukarı Bakan Köpek", "en": "Upward-Facing Dog",
+      "category": "backbend", "level": "intermediate",
+      "hold": { "tr": "1–3 nefes", "en": "1–3 breaths" },
+      "steps": {
+        "tr": ["Yüzüstü, eller bel hizasında yere.", "Kolları düzleştirip göğsü ve uylukları yerden kaldır.", "Omuzları kulaklardan uzaklaştır, ileri ve hafif yukarı bak."],
+        "en": ["Lie on your front with hands by the lower ribs.", "Straighten the arms and lift chest and thighs off the floor.", "Draw the shoulders away from the ears and look forward and slightly up."]
+      },
+      "benefits": {
+        "tr": ["Kolları güçlendirir", "Göğsü ve karın önünü açar"],
+        "en": ["Strengthens the arms", "Opens chest and front body"]
+      },
+      "cautions": { "tr": "Bel ağrısında kobra ile değiştir.", "en": "With low-back pain, use Cobra instead." }
+    },
+    {
+      "id": "setu-bandha-sarvangasana", "sanskrit": "Setu Bandha Sarvangasana", "tr": "Köprü Duruşu", "en": "Bridge Pose",
+      "category": "backbend", "level": "beginner",
+      "hold": { "tr": "5–8 nefes", "en": "5–8 breaths" },
+      "steps": {
+        "tr": ["Sırtüstü uzan, dizleri bük, ayaklar kalça genişliğinde.", "Ayaklara bastırarak kalçayı yukarı kaldır.", "Elleri altında birleştir ya da sakrumun altına blok koy."],
+        "en": ["Lie on your back, knees bent, feet hip-width apart.", "Press into the feet and lift the hips.", "Clasp the hands underneath or rest the sacrum on a block."]
+      },
+      "benefits": {
+        "tr": ["Kalça ve bacak arkasını güçlendirir", "Göğsü açar"],
+        "en": ["Strengthens glutes and hamstrings", "Opens the chest"]
+      },
+      "cautions": { "tr": "Boyun sorununda başı çevirme.", "en": "With neck issues, don't turn the head." }
+    },
+    {
+      "id": "ustrasana", "sanskrit": "Ustrasana", "tr": "Deve Duruşu", "en": "Camel Pose",
+      "category": "backbend", "level": "intermediate",
+      "hold": { "tr": "3–5 nefes", "en": "3–5 breaths" },
+      "steps": {
+        "tr": ["Dizler üzerinde, kalçalar dizlerin üzerinde dur.", "Elleri bel arkasına koy, göğsü yukarı kaldır.", "Hazırsan elleri topuklara indir; kalçayı öne it."],
+        "en": ["Kneel with hips stacked over the knees.", "Place the hands on the lower back and lift the chest.", "If ready, take the hands to the heels and keep the hips forward."]
+      },
+      "benefits": {
+        "tr": ["Göğüs, omuz ve kalça önünü açar"],
+        "en": ["Opens chest, shoulders and hip flexors"]
+      },
+      "cautions": { "tr": "Bel ya da boyun sorununda elleri belde tut.", "en": "With back or neck problems, keep hands on the lower back." }
+    },
+    {
+      "id": "dhanurasana", "sanskrit": "Dhanurasana", "tr": "Yay Duruşu", "en": "Bow Pose",
+      "category": "backbend", "level": "intermediate",
+      "hold": { "tr": "3–5 nefes", "en": "3–5 breaths" },
+      "steps": {
+        "tr": ["Yüzüstü uzan, dizleri bük ve ayak bileklerini tut.", "Ayakları ellere doğru iterek göğsü ve dizleri kaldır.", "Nefesini akıcı tut, dizleri çok açma."],
+        "en": ["Lie on your front, bend the knees and hold the ankles.", "Kick the feet into the hands to lift chest and knees.", "Keep the breath flowing and the knees from splaying wide."]
+      },
+      "benefits": {
+        "tr": ["Tüm ön bedeni açar", "Sırtı güçlendirir"],
+        "en": ["Opens the whole front body", "Strengthens the back"]
+      },
+      "cautions": { "tr": "Hamilelikte ve bel sorununda yapma.", "en": "Avoid in pregnancy and with back problems." }
+    },
+    {
+      "id": "viparita-karani", "sanskrit": "Viparita Karani", "tr": "Bacaklar Duvara", "en": "Legs Up the Wall",
+      "category": "inversion", "level": "beginner",
+      "hold": { "tr": "5–10 dakika", "en": "5–10 minutes" },
+      "steps": {
+        "tr": ["Yan oturup kalçayı duvara yaklaştır.", "Sırtüstü uzanırken bacakları duvara kaldır.", "Kolları yana bırak, gözlerini kapat."],
+        "en": ["Sit sideways with one hip close to the wall.", "Lie back as you swing the legs up the wall.", "Rest the arms out to the sides and close the eyes."]
+      },
+      "benefits": {
+        "tr": ["Yorgun bacakları rahatlatır", "Derin gevşeme sağlar"],
+        "en": ["Relieves tired legs", "Promotes deep relaxation"]
+      },
+      "cautions": { "tr": "Glokom ya da yüksek tansiyonda önce doktoruna danış.", "en": "With glaucoma or high blood pressure, check with your doctor first." }
+    },
+    {
+      "id": "halasana", "sanskrit": "Halasana", "tr": "Saban Duruşu", "en": "Plough Pose",
+      "category": "inversion", "level": "advanced",
+      "hold": { "tr": "5–10 nefes", "en": "5–10 breaths" },
+      "steps": {
+        "tr": ["Sırtüstü uzan, omuzların altına katlanmış battaniye koy.", "Bacakları kaldırıp başın arkasına doğru indir.", "Ayak parmaklarını yere ya da bir sandalyeye koy; boynu çevirme."],
+        "en": ["Lie on your back with a folded blanket under the shoulders.", "Lift the legs and lower them over the head.", "Rest the toes on the floor or a chair; don't turn the neck."]
+      },
+      "benefits": {
+        "tr": ["Sırtı ve omuzları esnetir", "Sinir sistemini sakinleştirir"],
+        "en": ["Stretches the back and shoulders", "Calms the nervous system"]
+      },
+      "cautions": { "tr": "Boyun sorunu, regl dönemi, hamilelik ve yüksek tansiyonda yapma.", "en": "Avoid with neck problems, during menstruation, in pregnancy and with high blood pressure." }
+    },
+    {
+      "id": "salamba-sarvangasana", "sanskrit": "Salamba Sarvangasana", "tr": "Omuz Duruşu", "en": "Supported Shoulder Stand",
+      "category": "inversion", "level": "advanced",
+      "hold": { "tr": "30 saniye – 3 dakika", "en": "30 seconds – 3 minutes" },
+      "steps": {
+        "tr": ["Omuzlar katlanmış battaniye üzerinde, baş yerde uzan.", "Bacakları kaldır, elleri sırtına koyarak destekle.", "Bacakları yukarı uzat; ağırlık boyunda değil omuzlarda olsun."],
+        "en": ["Lie with the shoulders on a folded blanket and the head on the floor.", "Lift the legs and support the back with the hands.", "Reach the legs up, with weight on the shoulders, not the neck."]
+      },
+      "benefits": {
+        "tr": ["Dolaşımı destekler", "Zihni sakinleştirir"],
+        "en": ["Supports circulation", "Calms the mind"]
+      },
+      "cautions": { "tr": "Bir eğitmen eşliğinde öğren. Boyun sorunu, hamilelik ve yüksek tansiyonda yapma.", "en": "Learn with a teacher. Avoid with neck problems, in pregnancy and with high blood pressure." }
+    },
+    {
+      "id": "sirsasana", "sanskrit": "Salamba Sirsasana", "tr": "Baş Duruşu", "en": "Supported Headstand",
+      "category": "inversion", "level": "advanced",
+      "hold": { "tr": "10 nefes – 3 dakika", "en": "10 breaths – 3 minutes" },
+      "steps": {
+        "tr": ["Önkolları yere koy, parmakları birbirine geçir.", "Başın tepesini ellerin arasına yerleştir, kalçayı kaldırıp ayakları yaklaştır.", "Gövde gücüyle bacakları kontrollü şekilde yukarı kaldır."],
+        "en": ["Place the forearms down and interlace the fingers.", "Set the crown of the head between the hands, lift the hips and walk the feet in.", "Use core strength to lift the legs up with control."]
+      },
+      "benefits": {
+        "tr": ["Omuzları ve gövdeyi güçlendirir", "Odak ve özgüven kazandırır"],
+        "en": ["Strengthens shoulders and core", "Builds focus and confidence"]
+      },
+      "cautions": { "tr": "Bir eğitmen eşliğinde ve duvarda öğren. Boyun sorunu, glokom, hamilelik ve yüksek tansiyonda yapma.", "en": "Learn with a teacher, at a wall. Avoid with neck problems, glaucoma, in pregnancy and with high blood pressure." }
+    },
+    {
+      "id": "balasana", "sanskrit": "Balasana", "tr": "Çocuk Duruşu", "en": "Child's Pose",
+      "category": "restorative", "level": "beginner",
+      "hold": { "tr": "1–3 dakika", "en": "1–3 minutes" },
+      "steps": {
+        "tr": ["Dizler üzerinde otur, ayak başparmakları birleşsin.", "Dizleri istediğin kadar aç, gövdeyi öne bırak.", "Alnı yere ya da yastığa koy, kolları öne uzat ya da yanına bırak."],
+        "en": ["Kneel and bring the big toes together.", "Open the knees as wide as you like and fold the torso forward.", "Rest the forehead on the floor or a cushion, arms forward or by your sides."]
+      },
+      "benefits": {
+        "tr": ["Sırtı nazikçe esnetir", "Dinlenme ve teslimiyet sağlar"],
+        "en": ["Gently stretches the back", "Offers rest and surrender"]
+      },
+      "cautions": { "tr": "Diz sorununda kalçanın altına yastık koy.", "en": "With knee issues, put a cushion between hips and heels." }
+    },
+    {
+      "id": "supta-matsyendrasana", "sanskrit": "Supta Matsyendrasana", "tr": "Sırtüstü Burgu", "en": "Supine Twist",
+      "category": "restorative", "level": "beginner",
+      "hold": { "tr": "Her yön 1–2 dakika", "en": "1–2 minutes each side" },
+      "steps": {
+        "tr": ["Sırtüstü uzan, dizleri göğse çek.", "Dizleri bir yana bırak, kolları yana aç.", "İstersen başı karşı tarafa çevir."],
+        "en": ["Lie on your back and hug the knees in.", "Drop the knees to one side and open the arms wide.", "Turn the head the other way if comfortable."]
+      },
+      "benefits": {
+        "tr": ["Sırtı ve beli rahatlatır", "Sindirimi destekler"],
+        "en": ["Releases the back", "Supports digestion"]
+      },
+      "cautions": { "tr": "Dizlerin altına yastık koyarak yumuşat.", "en": "Soften it with a cushion under the knees." }
+    },
+    {
+      "id": "ananda-balasana", "sanskrit": "Ananda Balasana", "tr": "Mutlu Bebek", "en": "Happy Baby",
+      "category": "restorative", "level": "beginner",
+      "hold": { "tr": "1 dakika", "en": "1 minute" },
+      "steps": {
+        "tr": ["Sırtüstü uzan, dizleri göğsün yanlarına çek.", "Ayakların dış kenarlarını ya da baldırları tut.", "Kuyruk sokumunu yere bırak, istersen hafifçe sallan."],
+        "en": ["Lie on your back and draw the knees towards the armpits.", "Hold the outer edges of the feet or the shins.", "Let the tailbone rest down; rock gently if you like."]
+      },
+      "benefits": {
+        "tr": ["Kalçaları ve belin alt kısmını gevşetir"],
+        "en": ["Releases hips and lower back"]
+      },
+      "cautions": { "tr": "Hamileliğin ileri döneminde sırtüstü yatmak yerine yan yat.", "en": "Later in pregnancy, lie on your side instead of your back." }
+    },
+    {
+      "id": "savasana", "sanskrit": "Savasana", "tr": "Son Dinlenme", "en": "Corpse Pose (Final Rest)",
+      "category": "restorative", "level": "beginner",
+      "hold": { "tr": "5–10 dakika", "en": "5–10 minutes" },
+      "steps": {
+        "tr": ["Sırtüstü uzan, bacakları ve kolları rahatça aç.", "Avuçlar yukarı bakarken gözlerini kapat.", "Nefesi kontrol etmeyi bırak, tüm bedeni gevşet."],
+        "en": ["Lie on your back with legs and arms comfortably apart.", "Turn the palms up and close the eyes.", "Let go of controlling the breath and relax the whole body."]
+      },
+      "benefits": {
+        "tr": ["Pratiğin etkisini bedene yerleştirir", "Stresi azaltır"],
+        "en": ["Lets the practice settle", "Reduces stress"]
+      },
+      "cautions": { "tr": "Bel ağrısında dizlerin altına rulo koy; hamilelikte sol yanına yat.", "en": "With back pain, put a bolster under the knees; in pregnancy lie on your left side." }
+    }
+  ]
+}
