@@ -30,6 +30,10 @@ export async function renderVideo(job) {
 
   const v = document.createElement('video');
   v.src = job.src; v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous';
+  // Attach as a `hidden` element: Chrome throttles detached or tiny "off-screen" videos
+  // that have no audio track (e.g. WhatsApp exports), leaving playback stuck in 'waiting'.
+  v.hidden = true;
+  document.body.appendChild(v);
   await once(v, 'loadedmetadata');
 
   const canvas = document.createElement('canvas');
@@ -113,12 +117,27 @@ export async function renderVideo(job) {
       if (music) music.play().catch(() => {});
       await v.play();
       await new Promise((res, rej) => {
-        let finished = false;
+        let finished = false, lastT = -1, lastMove = performance.now(), recovering = false;
         const end = err => { if (finished) return; finished = true; clearInterval(iv); v.removeEventListener('ended', onEnd); err ? rej(err) : res(); };
+        // Chrome sometimes leaves a fully-buffered video stuck in 'waiting' (seen with WhatsApp
+        // exports that have no audio). A tiny seek un-sticks it; the recorder pauses meanwhile.
+        const recover = async () => {
+          recovering = true;
+          if (rec.state === 'recording') rec.pause();
+          music?.pause();
+          v.currentTime = Math.min(v.currentTime + 0.02, v.duration - 0.05);
+          await once(v, 'seeked').catch(() => {});
+          if (rec.state === 'paused') rec.resume();
+          music?.play().catch(() => {});
+          await v.play().catch(() => {});
+          lastMove = performance.now(); recovering = false;
+        };
         const check = () => {
-          if (finished) return;
+          if (finished || recovering) return;
           if (job.signal?.aborted) return end(abortErr());
           if (v.currentTime >= c.start + c.dur - 0.02 || v.ended) return end();
+          if (v.currentTime !== lastT) { lastT = v.currentTime; lastMove = performance.now(); }
+          else if (!v.paused && performance.now() - lastMove > 700) recover();
         };
         const onEnd = () => end();
         // frame callbacks stop once the video ends/pauses, so also poll + listen for 'ended'
@@ -146,7 +165,7 @@ export async function renderVideo(job) {
   } finally {
     alive = false;
     v.pause(); music?.pause();
-    v.removeAttribute('src'); v.load();
+    v.removeAttribute('src'); v.load(); v.remove();
     ac.close();
   }
 
