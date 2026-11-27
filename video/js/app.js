@@ -197,7 +197,7 @@ function renderSegList() {
     if (s.status === 'confirmed') acts.push('<button data-act="undo">Undo</button>');
     if (s.status === 'rejected') acts.push('<button data-act="restore">Restore</button>');
     else if (s.status !== 'confirmed') acts.push('<button data-act="reject">Not a pose</button>');
-    if (s.manual) acts.push('<button data-act="delete">Delete</button>');
+    acts.push('<button data-act="delete" title="Remove this moment from the list">Delete</button>');
     return `<li data-id="${s.id}" class="${s.id === st.selId ? 'sel' : ''}${s.id === lastActive ? ' active' : ''}">
       <span class="bar ${cls}"></span>
       <div class="name">${p ? `${esc(p.sanskrit)}<small>${esc(p.en)}</small>` : 'Unknown pose<small>pick the right one</small>'}</div>
@@ -245,7 +245,12 @@ function segAction(seg, act) {
     case 'undo': forget(seg); seg.status = 'suggested'; suggest(seg, lib.poses); refreshSuggestions(st.segments, lib.poses); return changed();
     case 'reject': forget(seg); seg.status = 'rejected'; return changed();
     case 'restore': seg.status = 'suggested'; suggest(seg, lib.poses); return changed();
-    case 'delete': forget(seg); st.segments = st.segments.filter(s => s !== seg); return changed();
+    case 'delete':
+      forget(seg);
+      st.segments = st.segments.filter(s => s !== seg);
+      st.clips = st.clips.filter(c => c.segId !== seg.id);
+      if (st.selId === seg.id) st.selId = null;
+      return changed();
     case 's-': case 's+': case 'e-': case 'e+': return nudge(seg, act[0] === 's' ? 'start' : 'end', act[1] === '+' ? 0.5 : -0.5);
   }
 }
@@ -463,7 +468,9 @@ function renderLibrary() {
   const q = ($('#libSearch').value || '').trim().toLowerCase();
   const list = lib.poses.filter(p => !q || `${p.sanskrit} ${p.en} ${p.category}`.toLowerCase().includes(q));
   const learned = lib.poses.reduce((a, p) => a + p.samples.length, 0);
-  $('#libInfo').textContent = `${lib.poses.length} poses · ${learned} learned shapes · saved in this browser`;
+  const del = lib.deleted.length;
+  $('#libInfo').innerHTML = `${lib.poses.length} poses · ${learned} learned shapes · saved in this browser`
+    + (del ? ` · ${del} deleted <button class="link" type="button" data-act="restore">Restore deleted</button>` : '');
   $('#libList').innerHTML = list.map(p => `<li data-id="${p.id}">
     <div class="nm"><b>${esc(p.sanskrit)}</b><small>${esc(p.en)} · ${esc(p.category || '')}</small></div>
     ${p.samples.length ? `<span class="badge learn" title="Learned from confirmed videos">${p.samples.length} learned</span>` : ''}
@@ -471,8 +478,29 @@ function renderLibrary() {
     ${p.draft ? '<span class="badge" title="Not shown on the Yoga Poses page until it has steps">draft</span>' : ''}
     <button class="link" data-act="edit">Edit</button>
     ${p.samples.length ? '<button class="link" data-act="clear" title="Forget learned shapes">Forget</button>' : ''}
-    ${p.origin === 'custom' ? '<button class="link danger" data-act="del">Delete</button>' : ''}
+    <button class="link danger" data-act="del">Delete</button>
   </li>`).join('');
+}
+/** Delete a pose from the library; any video moments labelled with it go back to "unknown". */
+function deletePose(p) {
+  const used = st.segments.filter(s => s.poseId === p.id).length;
+  const msg = [`Delete ${p.sanskrit} (${p.en}) from the pose library?`];
+  if (used) msg.push(`${used} moment${used > 1 ? 's' : ''} in this video ${used > 1 ? 'are' : 'is'} labelled with it and will need a new pose.`);
+  if (p.origin !== 'custom') msg.push('It comes from the website, so it will also disappear from the Yoga Poses page once you export and publish poses.json. Until then you can bring it back with "Restore deleted".');
+  else msg.push('You added this pose yourself, so it cannot be restored afterwards.');
+  if (!confirm(msg.join('\n\n'))) return;
+  lib.remove(p.id);
+  for (const s of st.segments) {
+    if (s.poseId !== p.id) continue;
+    s.poseId = null; s.sampleId = null; s.learnedPose = null; s.conf = 0;
+    if (s.status === 'confirmed') s.status = 'suggested';
+    suggest(s, lib.poses);
+  }
+  const confirmedIds = new Set(st.segments.filter(s => s.status === 'confirmed').map(s => s.id));
+  st.clips = st.clips.filter(c => confirmedIds.has(c.segId));
+  refreshSuggestions(st.segments, lib.poses);
+  renderAll(); scheduleSave();
+  toast(`Deleted ${p.sanskrit}.`);
 }
 let editId = null;
 function openPoseEdit(p) {
@@ -603,7 +631,13 @@ function bindUI() {
     const p = lib.get(b.closest('li').dataset.id);
     if (b.dataset.act === 'edit') openPoseEdit(p);
     if (b.dataset.act === 'clear' && confirm(`Forget the ${p.samples.length} learned shapes for ${p.sanskrit}?`)) lib.clearSamples(p.id);
-    if (b.dataset.act === 'del' && confirm(`Delete ${p.sanskrit} from your library?`)) lib.remove(p.id);
+    if (b.dataset.act === 'del') deletePose(p);
+  };
+  $('#libInfo').onclick = async e => {
+    if (!e.target.closest('[data-act=restore]')) return;
+    const n = await lib.restoreDeleted();
+    refreshSuggestions(st.segments, lib.poses); renderAll();
+    toast(n ? `Restored ${n} pose${n > 1 ? 's' : ''} from the website library.` : 'Nothing to restore: poses you added yourself cannot be brought back.');
   };
   $('#poseEdit').addEventListener('close', () => {
     if ($('#poseEdit').returnValue !== 'ok') return;

@@ -81,9 +81,21 @@ export class Library {
   update(id, fields) { Object.assign(this.get(id), fields); this.save(); }
 
   remove(id) {
-    this.poses = this.poses.filter(p => p.id !== id);
-    if (!this.deleted.includes(id)) this.deleted.push(id);
+    const p = this.get(id);
+    this.poses = this.poses.filter(x => x.id !== id);
+    // website poses are remembered as deleted (so they stay hidden and can be restored)
+    if (p?.origin !== 'custom' && !this.deleted.includes(id)) this.deleted.push(id);
     this.save();
+  }
+
+  /** Bring back deleted website poses. Returns how many came back. */
+  async restoreDeleted() {
+    const before = this.poses.length;
+    this.deleted = [];
+    await this.save();
+    await this.load();
+    this.listeners.forEach(fn => fn());
+    return this.poses.length - before;
   }
 
   /** Learn: store a confirmed body shape as a reference. Returns sample id. */
