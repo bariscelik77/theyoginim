@@ -7,6 +7,7 @@ import { drawVideo, drawPoseCard, drawCornerMark, drawSkeleton, fadeIn, loadFont
 import { BONES } from './features.js';
 import { draftReel, reelLength } from './reel.js';
 import { renderVideo, pickMime } from './render.js';
+import { encodeVideo, canEncode } from './encode.js';
 
 // ---------- helpers ----------
 const $ = s => document.querySelector(s);
@@ -398,16 +399,18 @@ async function startRender() {
     if (b - a < 1) return toast('Check the start and end times.');
     clips = [{ start: a, dur: b - a }];
   }
-  const mime = pickMime();
+  const fast = canEncode(); // frame-accurate WebCodecs encoder; otherwise real-time recording
+  const mime = fast ? 'video/mp4' : pickMime();
   const ext = mime.includes('mp4') ? 'mp4' : 'webm';
   const name = `${slug(S.title || 'theyoginim')}-${f}-${new Date().toISOString().slice(0, 10)}.${ext}`;
 
   // long renders stream straight to disk to avoid running out of memory
-  let writable = null;
+  let writable = null, savedName = null;
   if (f === 'full' && window.showSaveFilePicker) {
     try {
       const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'Video', accept: { [mime.split(';')[0]]: [`.${ext}`] } }] });
       writable = await h.createWritable();
+      savedName = h.name;
     } catch (e) { if (e.name === 'AbortError') return; console.warn(e); }
   }
 
@@ -417,21 +420,32 @@ async function startRender() {
   const prog = $('#renProg'), bar = prog.querySelector('.bar'), lbl = prog.querySelector('.lbl');
   prog.hidden = false; bar.style.width = '0'; $('#renderBtn').disabled = true; $('#result').hidden = true;
   const total = clips.reduce((a, c) => a + c.dur, 0);
+  const t0 = performance.now();
   try {
-    const out = await renderVideo({
-      src: st.url, samples: st.samples, segments: st.segments, library: lib, format: f, clips,
+    const out = await (fast ? encodeVideo : renderVideo)({
+      file: st.file, src: st.url, samples: st.samples, segments: st.segments, library: lib, format: f, clips,
       title: S.title, subtitle: S.subtitle, show: { ...S.show }, handle: S.handle, youtube: S.youtube, site: S.site,
       musicUrl: st.music !== 'none' ? st.musicUrl : null, musicVol: +S.vol[f].music, origVol: +S.vol[f].orig,
       writable, signal: ac.signal,
-      onProgress: p => { bar.style.width = `${p * 100}%`; const left = (1 - p) * total; lbl.textContent = `Rendering… ${Math.round(p * 100)}% · ${left > 90 ? Math.round(left / 60) + ' min' : Math.round(left) + ' s'} left`; },
+      onProgress: (p, note) => {
+        bar.style.width = `${p * 100}%`;
+        if (!note) { const left = (1 - p) * total; note = `${left > 90 ? Math.round(left / 60) + ' min' : Math.round(left) + ' s'} left`; }
+        lbl.textContent = `Rendering… ${Math.round(p * 100)}% · ${note}`;
+      },
     });
-    if (out.saved) toast('Saved. Your video is in the file you chose.', 6000);
-    else {
+    const took = Math.round((performance.now() - t0) / 1000);
+    if (out.saved) {
+      $('#renInfo').innerHTML = `✓ Saved as <b>${esc(savedName || name)}</b> in the folder you chose (took ${took} s).`;
+      toast('Saved. Your video is in the file you chose.', 6000);
+      $('#renInfo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      $('#renInfo').textContent = `✓ Rendered in ${took} s. Preview it, then click Download — it goes to your Downloads folder.`;
       const url = URL.createObjectURL(out.blob);
       $('#resultVideo').src = url;
       const a = $('#downloadLink'); a.href = url; a.download = name;
       a.textContent = `Download ${ext.toUpperCase()} (${(out.blob.size / 1e6).toFixed(0)} MB)`;
       $('#result').hidden = false;
+      $('#result').scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast('Done! Preview it below, then download.');
     }
     if (ext === 'webm') $('#renInfo').textContent = 'This browser can only record WebM. Instagram prefers MP4 — use an up-to-date Chrome or Edge for MP4.';

@@ -3,6 +3,7 @@ import { APP, COLORS } from './config.js';
 
 const SERIF = '"Cormorant Garamond", Georgia, serif';
 const SANS = '"Jost", system-ui, sans-serif';
+let bgCanvas = null;
 
 export async function loadFonts() {
   try {
@@ -35,11 +36,18 @@ export function drawVideo(ctx, video, W, H, focusX = 0.5) {
     ctx.drawImage(video, sx, 0, sw, vh, 0, 0, W, H);
     return { sx, sy: 0, sw, sh: vh, dx: 0, dy: 0, dw: W, dh: H };
   }
-  // portrait source in landscape output
+  // narrower source in wider output: blurred fill behind. Blurring a tiny copy and scaling it up
+  // looks the same as blurring the full frame and is ~50× cheaper.
   const sh = vw / A, sy = (vh - sh) / 2;
+  const sw = 96, shh = Math.max(1, Math.round(sw / A));
+  if (!bgCanvas) bgCanvas = document.createElement('canvas');
+  if (bgCanvas.width !== sw || bgCanvas.height !== shh) { bgCanvas.width = sw; bgCanvas.height = shh; }
+  const b = bgCanvas.getContext('2d');
+  b.filter = 'blur(2px) brightness(0.75)';
+  b.drawImage(video, 0, sy, vw, sh, -4, -4, sw + 8, shh + 8);
   ctx.save();
-  ctx.filter = 'blur(28px) brightness(0.75)';
-  ctx.drawImage(video, 0, sy, vw, sh, -40, -40, W + 80, H + 80);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bgCanvas, 0, 0, W, H);
   ctx.restore();
   const dh = H, dw = H * a, dx = (W - dw) / 2;
   ctx.drawImage(video, dx, 0, dw, dh);
