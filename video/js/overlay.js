@@ -23,7 +23,8 @@ export async function loadFonts() {
  * Returns the mapping {sx,sy,sw,sh,dx,dy,dw,dh} for drawing landmarks.
  */
 export function drawVideo(ctx, video, W, H, focusX = 0.5) {
-  const vw = video.videoWidth, vh = video.videoHeight;
+  // accepts a <video> or a canvas holding a decoded frame
+  const vw = video.videoWidth ?? video.width, vh = video.videoHeight ?? video.height;
   if (!vw || !vh) { ctx.fillStyle = COLORS.ink; ctx.fillRect(0, 0, W, H); return null; }
   const A = W / H, a = vw / vh;
   if (Math.abs(A - a) / A < 0.04) {

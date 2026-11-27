@@ -1,7 +1,8 @@
 // Frame-accurate renderer: WebCodecs (H.264 + AAC) → MP4 (mp4-muxer).
-// The video is stepped frame by frame (seek → draw → encode at exact 30 fps timestamps),
-// so playback hiccups, a busy laptop or a background tab can never freeze or stretch the
-// result; they only make the render take longer.
+// The source is decoded by us (mp4box index + VideoDecoder), frame by frame in order, and every
+// output frame gets an exact 30 fps timestamp. Nothing depends on how the browser plays or
+// paints a <video>, so output never freezes or stretches, and a background tab doesn't slow it.
+// Files the decoder can't read fall back to the <video> element (playback + exact seeks).
 import { FORMATS, TUNING } from './config.js';
 import { drawVideo, drawPoseCard, drawCornerMark, drawTitle, drawEndCard, fadeIn, loadFonts } from './overlay.js';
 import { focusAt } from './detect.js';
@@ -30,8 +31,13 @@ function loadScript(src) {
   });
 }
 
-// ---------- source audio (demux with mp4box, decode with AudioDecoder) ----------
-async function openAudioTrack(file) {
+// Wait for a WebCodecs queue to shrink. Uses the 'dequeue' event (not timers), so it keeps
+// full speed even when the tab is in the background and timers are throttled.
+const dequeued = codec => new Promise(r => ('ondequeue' in codec ? codec.addEventListener('dequeue', r, { once: true }) : setTimeout(r, 2)));
+
+// ---------- read the file's index (mp4box): audio + video tracks ----------
+async function openTracks(file) {
+  const out = { audio: null, video: null };
   try {
     await loadScript(MP4BOX_URL);
     const mp4 = window.MP4Box.createFile();
@@ -47,18 +53,92 @@ async function openAudioTrack(file) {
       const next = mp4.appendBuffer(buf);
       pos = next > pos ? next : pos + CH; // mp4box asks to skip over mdat when it can
     }
-    const tr = info?.audioTracks?.[0];
-    if (!tr) return null;
-    const trak = mp4.getTrackById(tr.id);
-    let description;
-    for (const e of trak.mdia.minf.stbl.stsd.entries) if (e.esds) description = e.esds.esd.descs[0].descs[0].data;
-    const cfg = { codec: tr.codec, sampleRate: tr.audio.sample_rate, numberOfChannels: tr.audio.channel_count, description };
-    if (!(await AudioDecoder.isConfigSupported(cfg)).supported) return null;
-    return { cfg, samples: mp4.getTrackSamplesInfo(tr.id) };
+    if (!info) return out;
+
+    const at = info.audioTracks?.[0];
+    if (at) {
+      const trak = mp4.getTrackById(at.id);
+      let description;
+      for (const e of trak.mdia.minf.stbl.stsd.entries) if (e.esds) description = e.esds.esd.descs[0].descs[0].data;
+      const cfg = { codec: at.codec, sampleRate: at.audio.sample_rate, numberOfChannels: at.audio.channel_count, description };
+      if ((await AudioDecoder.isConfigSupported(cfg).catch(() => ({}))).supported) out.audio = { cfg, samples: mp4.getTrackSamplesInfo(at.id) };
+    }
+
+    const vt = info.videoTracks?.[0];
+    if (vt && 'VideoDecoder' in window) {
+      const trak = mp4.getTrackById(vt.id);
+      const entry = trak.mdia.minf.stbl.stsd.entries[0];
+      const box = entry.avcC || entry.hvcC || entry.vpcC || entry.av1C;
+      let description;
+      if (box) {
+        const ds = new window.DataStream(undefined, 0, window.DataStream.BIG_ENDIAN);
+        box.write(ds);
+        description = new Uint8Array(ds.buffer, 8); // drop the 8-byte box header
+      }
+      const cfg = { codec: vt.codec, codedWidth: vt.video.width, codedHeight: vt.video.height, description };
+      // iPhone portrait videos are stored sideways with a rotation in the track matrix
+      const m = vt.matrix || [65536, 0, 0, 0, 65536, 0];
+      const rotation = ((Math.round((Math.atan2(m[1], m[0]) * 180) / Math.PI / 90) * 90) % 360 + 360) % 360;
+      if ((await VideoDecoder.isConfigSupported(cfg).catch(() => ({}))).supported) {
+        out.video = { cfg, rotation, samples: mp4.getTrackSamplesInfo(vt.id) };
+      }
+    }
   } catch (e) {
-    console.warn('No usable audio track', e);
-    return null;
+    console.warn('Could not read the file index; using the browser player instead', e);
   }
+  return out;
+}
+
+/** Decoded frames of one track, in presentation order, starting at sample index `from`. */
+function frameStream(file, track, from) {
+  const S = track.samples;
+  const q = [];
+  let idx = from, err = null, ended = false, flushing = false, waiter = null;
+  const wake = () => { const w = waiter; waiter = null; w?.(); };
+  // keep the decoder busy in the background (decode-ahead), so decoding overlaps with drawing/encoding
+  let pumping = false;
+  const pump = async () => {
+    if (pumping) return;
+    pumping = true;
+    try { while (!err && !flushing && q.length < 8 && dec.decodeQueueSize < 8) await feed(); }
+    catch (e) { err = e; wake(); }
+    finally { pumping = false; }
+  };
+  const dec = new VideoDecoder({ output: f => { q.push(f); wake(); }, error: e => { err = e; wake(); } });
+  dec.addEventListener?.('dequeue', () => { pump(); wake(); });
+  dec.configure(track.cfg);
+  const feed = async () => {
+    if (idx >= S.length) {
+      if (!flushing) { flushing = true; dec.flush().then(() => { ended = true; wake(); }, e => { err = e; wake(); }); }
+      return false;
+    }
+    let j = idx, end = S[idx].offset + S[idx].size;
+    while (j + 1 < S.length && j - idx < 30 && S[j + 1].offset === end) { j++; end += S[j].size; }
+    const buf = new Uint8Array(await file.slice(S[idx].offset, end).arrayBuffer());
+    for (let k = idx; k <= j; k++) {
+      const s = S[k], o = s.offset - S[idx].offset;
+      dec.decode(new EncodedVideoChunk({ type: s.is_sync ? 'key' : 'delta', timestamp: Math.round((s.cts / s.timescale) * 1e6), duration: Math.round((s.duration / s.timescale) * 1e6), data: buf.subarray(o, o + s.size) }));
+    }
+    idx = j + 1;
+    return true;
+  };
+  return {
+    async next() {
+      pump();
+      while (!q.length) {
+        if (err) throw err;
+        if (ended) return null;
+        // only the pump feeds the decoder (one reader, strictly in order); we just wait
+        const w = new Promise(r => { waiter = r; });
+        pump();
+        await w;
+      }
+      const f = q.shift();
+      pump();
+      return f;
+    },
+    close() { q.splice(0).forEach(f => f.close()); try { dec.close(); } catch {} },
+  };
 }
 
 /** Mixes source audio + looping music, applies gains/fade, feeds the AAC encoder in order. */
@@ -140,7 +220,7 @@ async function decodeClipAudio(file, track, clip, outOffset, mixer, signal) {
       dec.decode(new EncodedAudioChunk({ type: 'key', timestamp: Math.round((s.cts / s.timescale) * 1e6), duration: Math.round((s.duration / s.timescale) * 1e6), data: buf.subarray(o, o + s.size) }));
     }
     i = j + 1;
-    while (dec.decodeQueueSize > 64) await sleep(1);
+    while (dec.decodeQueueSize > 64) await dequeued(dec);
   }
   await dec.flush();
   dec.close();
@@ -169,7 +249,8 @@ export async function encodeVideo(job) {
   const [{ Muxer, ArrayBufferTarget, FileSystemWritableFileStreamTarget }] = await Promise.all([import(MUXER_URL), loadFonts()]);
 
   // ----- audio setup -----
-  const track = job.origVol > 0 ? await openAudioTrack(job.file) : null;
+  const tracks = job.file ? await openTracks(job.file) : { audio: null, video: null };
+  const track = job.origVol > 0 ? tracks.audio : null;
   let rate = track?.cfg.sampleRate || 48000;
   const aCfg = r => ({ codec: 'mp4a.40.2', sampleRate: r, numberOfChannels: 2, bitrate: 192_000 });
   if (!(await AudioEncoder.isConfigSupported(aCfg(rate))).supported) rate = 48000;
@@ -213,10 +294,26 @@ export async function encodeVideo(job) {
 
   let fx = 0.5, lastTs = -1, lastKey = -10;
   const t0 = performance.now();
+  // picture source for drawVideo: the <video> element, or (decoder path) a canvas holding
+  // the current decoded frame, already rotated upright
+  let pic = v;
+  const frameCanvas = document.createElement('canvas');
+  const fctx = frameCanvas.getContext('2d');
+  const putFrame = (f, rot) => {
+    const w = f.displayWidth, h = f.displayHeight, side = rot === 90 || rot === 270;
+    const cw = side ? h : w, ch = side ? w : h;
+    if (frameCanvas.width !== cw || frameCanvas.height !== ch) { frameCanvas.width = cw; frameCanvas.height = ch; }
+    fctx.save();
+    if (rot === 90) { fctx.translate(cw, 0); fctx.rotate(Math.PI / 2); }
+    else if (rot === 180) { fctx.translate(cw, ch); fctx.rotate(Math.PI); }
+    else if (rot === 270) { fctx.translate(0, ch); fctx.rotate(-Math.PI / 2); }
+    fctx.drawImage(f, 0, 0, w, h);
+    fctx.restore();
+  };
 
   const compose = (mt, outT, clip) => {
     fx += (focusAt(job.samples, mt) - fx) * 0.06;
-    drawVideo(ctx, v, W, H, fx);
+    drawVideo(ctx, pic, W, H, fx);
     if (job.show.corner) drawCornerMark(ctx, W, H);
     if (job.show.labels) {
       const seg = segmentAt(job.segments, mt, true);
@@ -230,7 +327,7 @@ export async function encodeVideo(job) {
   const emit = async outT => {
     const ts = Math.round(outT * 1e6);
     if (ts <= lastTs) return;
-    while (venc.encodeQueueSize > 8) await sleep(2); // let the encoder catch up; never drop frames
+    while (venc.encodeQueueSize > 8) await dequeued(venc); // let the encoder catch up; never drop frames
     const frame = new VideoFrame(canvas, { timestamp: ts, duration: Math.round(1e6 / FPS) });
     const key = outT - lastKey >= 2;
     if (key) lastKey = outT;
@@ -245,19 +342,65 @@ export async function encodeVideo(job) {
     for (let attempt = 0; attempt < 4; attempt++) {
       const target = Math.min(t + attempt * 0.005, v.duration - 0.01);
       if (Math.abs(v.currentTime - target) < 1e-4 && v.readyState >= 2) return;
+      // listen for the presented frame *before* seeking: 'seeked' can fire before the new
+      // picture is drawable, which would repeat the previous frame
+      let presented = null;
+      const shown = new Promise(r => { presented = r; v.requestVideoFrameCallback?.(() => r(true)); });
       const ok = await Promise.race([once(v, 'seeked').then(() => true), sleep(3000).then(() => false), (v.currentTime = target, null)].filter(Boolean));
-      if (ok && v.readyState >= 2) return;
+      if (ok && v.readyState >= 2) {
+        await Promise.race([shown, sleep(150)]);
+        presented(false);
+        return;
+      }
     }
     throw new Error(`The video could not be read at ${t.toFixed(1)} s`);
   };
 
+  // Preferred path: decode the file ourselves, frame by frame in order. Exact, fast, and not
+  // affected by how (or whether) the browser paints a <video> element.
+  const decodePass = async () => {
+    const vt = tracks.video, S = vt.samples;
+    const tsOf = s => s.cts / s.timescale;
+    pic = frameCanvas;
+    let off = 0;
+    for (const clip of clips) {
+      fx = focusAt(job.samples, clip.start);
+      // start at the last key frame at or before the clip start (decode order)
+      let from = 0;
+      for (let i = 0; i < S.length; i++) { if (S[i].is_sync && tsOf(S[i]) <= clip.start + 1e-3) from = i; if (tsOf(S[i]) > clip.start + 2) break; }
+      const fs = frameStream(job.file, vt, from);
+      try {
+        let cur = null, nxt = await fs.next();
+        const n = Math.max(1, Math.round(clip.dur * FPS));
+        for (let k = 0; k < n; k++) {
+          if (signal?.aborted) throw abortErr();
+          if (encErr) throw encErr;
+          const want = clip.start + k / FPS;
+          // newest decoded frame that is due at this output time
+          while (nxt && nxt.timestamp / 1e6 <= want + 0.5 / FPS) { cur?.close(); cur = nxt; nxt = await fs.next(); }
+          const f = cur || nxt;
+          if (f) putFrame(f, vt.rotation);
+          compose(want, off + k / FPS, clip);
+          await emit(off + k / FPS);
+        }
+        cur?.close(); nxt?.close();
+      } finally { fs.close(); }
+      off += clip.dur;
+    }
+    return off;
+  };
+
   try {
+    let off = 0;
+    if (tracks.video) {
+      off = await decodePass();
+    } else {
     await once(v, 'loadedmetadata');
     // Output frame k of a clip shows the source at clip.start + k/30 and is stamped exactly at
     // off + k/30. Frames come from normal playback while it runs smoothly (fast); whenever no
     // frame arrives in time (stall, background tab), that frame is fetched by seeking instead.
     // Either way the result has a steady 30 fps and the right length.
-    let off = 0, rate = 1.5, misses = 0;
+    let rate = 1.5, misses = 0;
     const nextFrame = ms => new Promise(res => {
       let done = false;
       const id = v.requestVideoFrameCallback((now, meta) => { if (!done) { done = true; res(meta.mediaTime); } });
@@ -308,12 +451,13 @@ export async function encodeVideo(job) {
       v.pause();
       off += clip.dur;
     }
+    } // end of browser-player fallback
 
     // end card: synthetic frames, no playback needed
     if (job.show.endCard) {
       for (let t = 0; t < END_CARD; t += 1 / FPS) {
         if (signal?.aborted) throw abortErr();
-        drawVideo(ctx, v, W, H, fx);
+        drawVideo(ctx, pic, W, H, fx);
         drawEndCard(ctx, W, H, Math.min(1, t / 0.6), job.handle, job.site, job.youtube);
         await emit(off + t);
       }

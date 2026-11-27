@@ -14,8 +14,8 @@ The name is set in `js/config.js` (`APP.name`), along with the handles, colours 
    Every confirmation teaches the app that body shape, so suggestions improve with use.
 4. **Reel & export.** Pick Reel or Full class, then **Auto-draft reel** (the steadiest seconds of each confirmed pose, in class order).
    Remove, reorder or trim clips, set the title, music and volumes, then **Render video**.
-   Rendering encodes every frame at exact 30 fps timestamps (WebCodecs), so the result never freezes or stretches;
-   it usually runs at about real-time speed or faster while the tab is in front. Full classes stream straight to a file you choose.
+   Rendering decodes the file itself and encodes every frame at exact 30 fps timestamps (WebCodecs), so the result never freezes or stretches;
+   it typically runs about 2× faster than real time. Full classes stream straight to a file you choose.
 
 Work is saved automatically in the browser for each video file, so reopening the same file resumes it.
 
@@ -39,7 +39,7 @@ Drop licence-clear MP3s here and list them in `music/tracks.json`
 - `js/store.js`: IndexedDB library/projects, import/export
 - `js/overlay.js`: framing (vertical crop follows her body) and branded overlays
 - `js/reel.js`: auto-draft reel
-- `js/encode.js`: frame-accurate renderer (WebCodecs H.264/AAC + mp4-muxer; original audio read with mp4box)
+- `js/encode.js`: frame-accurate renderer: mp4box reads the file index, VideoDecoder/AudioDecoder decode it, VideoEncoder/AudioEncoder + mp4-muxer write the MP4 (falls back to the video element for files it cannot read)
 - `js/render.js`: fallback real-time recorder (MediaRecorder) for browsers without WebCodecs
 - `js/app.js`: UI
 
