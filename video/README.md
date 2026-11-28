@@ -10,7 +10,7 @@ The name is set in `js/config.js` (`APP.name`), along with the handles, colours 
 ## How Merve uses it
 1. **Open video** (use a laptop with Chrome or Edge). Film her whole body, ideally from the side of the mat.
 2. **Poses → Find poses.** In-browser pose detection (MediaPipe) finds each *hold* and suggests a pose with a confidence %.
-3. Confirm (✓), **Change…**, or mark *Not a pose*. You can nudge start/end by ±0.5 s and use **+ Pose at playhead** for holds it missed.
+3. Confirm (✓) or **Change…** each moment. **Merge ↓** joins a moment with the next one; **Ignore** leaves out a moment that is not a pose (e.g. a transition) and **Restore** brings it back. You can nudge start/end by ±0.5 s and use **+ Pose at playhead** for holds it missed.
    Every confirmation teaches the app that body shape, so suggestions improve with use.
 4. **Reel & export.** Pick Reel or Full class, then **Auto-draft reel** (the steadiest seconds of each confirmed pose, in class order).
    Remove, reorder or trim clips, set the title, music and volumes, then **Render video**.
@@ -23,7 +23,7 @@ Work is saved automatically in the browser for each video file, so reopening the
 - The app uses `sanskrit`, `en`, `category`, `ref` (rough joint angles that seed detection)
   and `samples` (body shapes learned from confirmed videos). Other fields (tr, level, steps…) belong to the Yoga Poses page and are kept as-is.
 - Poses added in the app get `"draft": true`, so they stay hidden on the Yoga Poses page until someone writes their `tr` name and steps and removes the flag.
-- Website poses cannot be deleted from the app (only poses she added herself). To drop a detected moment that is just a transition, use **Not a pose** or **Delete** on that moment in the Poses tab.
+- Website poses cannot be deleted from the app (only poses she added herself). To drop a detected moment that is just a transition, use **Ignore** on that moment in the Poses tab.
 - Poses she adds and everything learned are kept in her browser.
   **To publish:** Library → **Export poses.json**, replace `poses.json` in the repo root, then commit and push.
   Everyone then starts from her trained library.

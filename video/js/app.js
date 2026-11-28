@@ -186,18 +186,24 @@ function renderSegList() {
       : '';
     return;
   }
-  ol.innerHTML = sorted().map(s => {
+  const list = sorted();
+  ol.innerHTML = list.map((s, i) => {
     const p = lib.get(s.poseId), cls = segClass(s);
     const pc = Math.round(s.conf * 100);
     const pct = s.status === 'suggested' && s.poseId ? `<span class="pct ${pc >= 70 ? 'hi' : pc < 45 ? 'lo' : ''}">${pc}%</span>` : '';
-    const status = { confirmed: 'confirmed', rejected: 'not a pose', suggested: s.poseId ? 'suggested' : 'unknown' }[s.status];
+    const status = { confirmed: 'confirmed', rejected: 'ignored', suggested: s.poseId ? 'suggested' : 'unknown' }[s.status];
+    const hasNext = s.status !== 'rejected' && list.slice(i + 1).some(x => x.status !== 'rejected');
     const acts = [];
-    if (s.status !== 'confirmed') acts.push(`<button data-act="confirm" class="ok">✓ ${s.poseId ? 'Confirm' : 'Pick pose'}</button>`);
-    acts.push('<button data-act="change">Change…</button>');
-    if (s.status === 'confirmed') acts.push('<button data-act="undo">Undo</button>');
-    if (s.status === 'rejected') acts.push('<button data-act="restore">Restore</button>');
-    else if (s.status !== 'confirmed') acts.push('<button data-act="reject">Not a pose</button>');
-    acts.push('<button data-act="delete" title="Remove this moment from the list">Delete</button>');
+    if (s.status === 'rejected') {
+      acts.push('<button data-act="restore" title="Use this moment again">Restore</button>');
+    } else {
+      if (s.status !== 'confirmed') acts.push(`<button data-act="confirm" class="ok">✓ ${s.poseId ? 'Confirm' : 'Pick pose'}</button>`);
+      acts.push('<button data-act="change">Change…</button>');
+      if (s.status === 'confirmed') acts.push('<button data-act="undo">Undo</button>');
+      if (hasNext) acts.push('<button data-act="merge" title="Join this moment and the next one into one pose">Merge ↓</button>');
+      acts.push('<button data-act="reject" title="Not a pose (e.g. a transition): leave it out of the video and reels">Ignore</button>');
+    }
+    if (s.manual) acts.push('<button data-act="delete" title="Remove this moment you added">Delete</button>');
     return `<li data-id="${s.id}" class="${s.id === st.selId ? 'sel' : ''}${s.id === lastActive ? ' active' : ''}">
       <span class="bar ${cls}"></span>
       <div class="name">${p ? `${esc(p.sanskrit)}<small>${esc(p.en)}</small>` : 'Unknown pose<small>pick the right one</small>'}</div>
@@ -212,7 +218,9 @@ function renderSegList() {
 }
 
 function renderAll() { renderTimeline(); renderSegList(); renderClips(); }
-function changed() { renderAll(); scheduleSave(); }
+// reel clips only make sense for confirmed moments
+const pruneClips = () => { st.clips = st.clips.filter(c => segById(c.segId)?.status === 'confirmed'); };
+function changed() { pruneClips(); renderAll(); scheduleSave(); }
 const segById = id => st.segments.find(s => s.id === id);
 
 function select(seg, jump = true) {
@@ -243,8 +251,9 @@ function segAction(seg, act) {
     case 'confirm': return confirmSeg(seg);
     case 'change': return openPicker(seg);
     case 'undo': forget(seg); seg.status = 'suggested'; suggest(seg, lib.poses); refreshSuggestions(st.segments, lib.poses); return changed();
-    case 'reject': forget(seg); seg.status = 'rejected'; return changed();
+    case 'reject': forget(seg); seg.status = 'rejected'; refreshSuggestions(st.segments, lib.poses); return changed();
     case 'restore': seg.status = 'suggested'; suggest(seg, lib.poses); return changed();
+    case 'merge': return mergeWithNext(seg);
     case 'delete':
       forget(seg);
       st.segments = st.segments.filter(s => s !== seg);
@@ -253,6 +262,34 @@ function segAction(seg, act) {
       return changed();
     case 's-': case 's+': case 'e-': case 'e+': return nudge(seg, act[0] === 's' ? 'start' : 'end', act[1] === '+' ? 0.5 : -0.5);
   }
+}
+/** Join a moment with the next (non-ignored) one: one longer moment covering both. */
+function mergeWithNext(seg) {
+  const list = sorted();
+  const nxt = list.slice(list.indexOf(seg) + 1).find(x => x.status !== 'rejected');
+  if (!nxt) return;
+  // a pose Merve already confirmed wins; otherwise suggest again for the joined range
+  const keep = seg.status === 'confirmed' ? seg.poseId : nxt.status === 'confirmed' ? nxt.poseId : null;
+  forget(seg); forget(nxt);
+  seg.start = Math.min(seg.start, nxt.start);
+  seg.end = Math.max(seg.end, nxt.end);
+  seg.feat = featureForRange(st.samples, seg.start, seg.end) || seg.feat;
+  seg.steadyT = steadyForRange(st.samples, seg.start, seg.end);
+  seg.manual = !!(seg.manual && nxt.manual);
+  // the next moment, and any ignored moment now inside the joined range, are absorbed
+  st.segments = st.segments.filter(x => x !== nxt && !(x !== seg && x.status === 'rejected' && x.start >= seg.start && x.end <= seg.end));
+  if (keep) {
+    seg.poseId = keep; seg.status = 'confirmed'; seg.conf = 1;
+    seg.sampleId = lib.learn(seg.poseId, seg.feat);
+    seg.learnedPose = seg.sampleId ? seg.poseId : null;
+  } else {
+    seg.status = 'suggested';
+    suggest(seg, lib.poses);
+  }
+  refreshSuggestions(st.segments, lib.poses);
+  st.selId = seg.id;
+  changed();
+  toast(`Merged into one moment: ${fmt(seg.start)}–${fmt(seg.end)}${seg.poseId ? ` · ${lib.get(seg.poseId)?.sanskrit}` : ''}.`);
 }
 function nudge(seg, which, d) {
   if (which === 'start') seg.start = +clamp(seg.start + d, 0, seg.end - 1).toFixed(2);
