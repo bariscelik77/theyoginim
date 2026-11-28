@@ -23,7 +23,7 @@ Work is saved automatically in the browser for each video file, so reopening the
 - The app uses `sanskrit`, `en`, `category`, `ref` (rough joint angles that seed detection)
   and `samples` (body shapes learned from confirmed videos). Other fields (tr, level, steps…) belong to the Yoga Poses page and are kept as-is.
 - Poses added in the app get `"draft": true`, so they stay hidden on the Yoga Poses page until someone writes their `tr` name and steps and removes the flag.
-- Any pose can be deleted (Library → Delete). Website poses stay hidden until restored ("Restore deleted"); exporting then removes them from poses.json, and so from the Yoga Poses page. Poses she added herself are gone for good.
+- Website poses cannot be deleted from the app (only poses she added herself). To drop a detected moment that is just a transition, use **Not a pose** or **Delete** on that moment in the Poses tab.
 - Poses she adds and everything learned are kept in her browser.
   **To publish:** Library → **Export poses.json**, replace `poses.json` in the repo root, then commit and push.
   Everyone then starts from her trained library.

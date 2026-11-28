@@ -26,9 +26,16 @@ export async function loadDetector(onStatus = () => {}) {
   try { return await loading; } finally { loading = null; }
 }
 
+// Seek, then wait until the new picture is actually presented: 'seeked' can fire before it is,
+// and reading too early would analyse the previous frame again.
 const seek = (v, t) => new Promise((res, rej) => {
-  const done = () => { v.removeEventListener('seeked', done); v.removeEventListener('error', fail); res(); };
-  const fail = () => { v.removeEventListener('seeked', done); rej(new Error('Video seek failed')); };
+  let presented = false, seeked = false;
+  const finish = () => { if (seeked && presented) { cleanup(); res(); } };
+  const done = () => { seeked = true; setTimeout(() => { presented = true; finish(); }, 250); finish(); };
+  const fail = () => { cleanup(); rej(new Error('Video seek failed')); };
+  const cleanup = () => { v.removeEventListener('seeked', done); v.removeEventListener('error', fail); };
+  v.requestVideoFrameCallback?.(() => { presented = true; finish(); });
+  if (!v.requestVideoFrameCallback) presented = true;
   v.addEventListener('seeked', done); v.addEventListener('error', fail);
   v.currentTime = t;
 });
@@ -38,6 +45,9 @@ const seek = (v, t) => new Promise((res, rej) => {
  * Returns samples: { t, f (13 angles|null), m (motion, torso-lengths/s), c [cx,cy], p [[x,y]×13] }
  */
 export async function analyseVideo(video, { fps = 2, onProgress = () => {}, signal } = {}) {
+  // start every analysis with a fresh tracker, so the same video always gives the same result
+  // (VIDEO mode smooths over previous frames, which would carry over from the last run)
+  if (landmarker) { try { landmarker.close(); } catch {} landmarker = null; }
   const lm = await loadDetector();
   const dur = video.duration;
   const aspect = video.videoWidth / video.videoHeight;

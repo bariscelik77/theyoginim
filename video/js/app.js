@@ -478,16 +478,15 @@ function renderLibrary() {
     ${p.draft ? '<span class="badge" title="Not shown on the Yoga Poses page until it has steps">draft</span>' : ''}
     <button class="link" data-act="edit">Edit</button>
     ${p.samples.length ? '<button class="link" data-act="clear" title="Forget learned shapes">Forget</button>' : ''}
-    <button class="link danger" data-act="del">Delete</button>
+    ${p.origin === 'custom' ? '<button class="link danger" data-act="del">Delete</button>' : ''}
   </li>`).join('');
 }
-/** Delete a pose from the library; any video moments labelled with it go back to "unknown". */
+/** Delete a pose Merve added herself (website poses are never deleted from the app). */
 function deletePose(p) {
+  if (p.origin !== 'custom') return;
   const used = st.segments.filter(s => s.poseId === p.id).length;
-  const msg = [`Delete ${p.sanskrit} (${p.en}) from the pose library?`];
+  const msg = [`Delete ${p.sanskrit} (${p.en}), which you added yourself?`];
   if (used) msg.push(`${used} moment${used > 1 ? 's' : ''} in this video ${used > 1 ? 'are' : 'is'} labelled with it and will need a new pose.`);
-  if (p.origin !== 'custom') msg.push('It comes from the website, so it will also disappear from the Yoga Poses page once you export and publish poses.json. Until then you can bring it back with "Restore deleted".');
-  else msg.push('You added this pose yourself, so it cannot be restored afterwards.');
   if (!confirm(msg.join('\n\n'))) return;
   lib.remove(p.id);
   for (const s of st.segments) {

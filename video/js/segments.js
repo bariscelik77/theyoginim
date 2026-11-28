@@ -24,10 +24,12 @@ export function buildSegments(samples, poses) {
   });
 
   const groups = [];
+  // a hold survives brief movement (adjusting a hand, a breath) of up to TUNING.holdGap seconds
+  const maxGap = Math.max(1, Math.round(TUNING.holdGap / step));
   let cur = null, gap = 0;
   for (let i = 0; i < samples.length; i++) {
     if (sm[i] == null) {
-      if (cur && ++gap > 1) { groups.push(cur); cur = null; }
+      if (cur && ++gap > maxGap) { groups.push(cur); cur = null; }
       continue;
     }
     if (cur && sm[i] !== cur.label) {
@@ -41,7 +43,7 @@ export function buildSegments(samples, poses) {
   }
   if (cur) groups.push(cur);
 
-  return groups
+  const segs = groups
     .map(g => {
       const a = samples[g.idx[0]], b = samples[g.idx[g.idx.length - 1]];
       return { idx: g.idx, start: a.t, end: +(b.t + step).toFixed(2) };
@@ -59,6 +61,31 @@ export function buildSegments(samples, poses) {
       suggest(seg, poses);
       return seg;
     });
+  return mergeSplitHolds(segs, samples, poses);
+}
+
+/**
+ * One hold often gets split in two when she shifts weight or adjusts for a moment
+ * (e.g. Downward Dog 4.0–8.5 s and 9.5–16.0 s). Back-to-back moments with the same
+ * suggested pose and only a short gap between them are joined into one.
+ */
+export function mergeSplitHolds(segs, samples, poses, maxGap = TUNING.mergeGap) {
+  const out = [];
+  for (const s of segs) {
+    const prev = out[out.length - 1];
+    if (prev && s.poseId && prev.poseId === s.poseId && s.start - prev.end <= maxGap
+        && prev.status === 'suggested' && s.status === 'suggested') {
+      prev.end = s.end;
+      prev.feat = featureForRange(samples, prev.start, prev.end) || prev.feat;
+      prev.steadyT = steadyForRange(samples, prev.start, prev.end);
+      suggest(prev, poses);
+      // the merged shape may now match a different pose; keep it unless nothing matches
+      if (!prev.poseId) prev.poseId = s.poseId;
+      continue;
+    }
+    out.push(s);
+  }
+  return out;
 }
 
 /** Time of the calmest ~2 s inside the hold (used for reel clips). */

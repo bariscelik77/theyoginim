@@ -21,6 +21,8 @@ export const MEDIAPIPE = {
 export const TUNING = {
   holdMotion: 0.25,     // body movement (torso-lengths / s) below which a frame counts as "holding"
   minHold: 3,           // seconds a hold must last to become a pose segment
+  holdGap: 1,           // seconds of movement allowed inside one hold before it is split
+  mergeGap: 2.5,        // join two holds of the same pose separated by at most this many seconds
   minConfidence: 0.3,   // below this, a segment is shown as "Unknown"
   confScale: 22,        // degrees of average angle error that drop confidence to ~37 %
   maxSamplesPerPose: 30,
