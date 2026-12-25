@@ -4,7 +4,8 @@ Turns a yoga class recording into a branded video with Sanskrit + English pose l
 either as a **reel** (9:16, 30/60/90 s) or the **full class** (16:9).
 It runs entirely in the browser, so videos never leave the device.
 
-Live at `https://bariscelik77.github.io/theyoginim/video/` once pushed.
+Live at `https://theyoginim.pages.dev/video/` once pushed.
+The old copy at `https://bariscelik77.github.io/theyoginim/video/` still opens and does not forward, because the pose library and saved videos live in the browser per address.
 The name is set in `js/config.js` (`APP.name`), along with the handles, colours and tuning values.
 
 ## How Merve uses it
