@@ -6,7 +6,7 @@ export const APP = {
   handle: '@theyoginim',                   // Instagram
   youtube: '@theyoginim8033',              // YouTube channel handle
   youtubeUrl: 'https://www.youtube.com/@theyoginim8033',
-  site: 'bariscelik77.github.io/theyoginim',
+  site: 'theyoginim.pages.dev',
   posesUrl: '../poses.json',               // shared with the Yoga Poses page (poses.html)
   tracksUrl: 'music/tracks.json',
   storagePrefix: 'asanareel',
